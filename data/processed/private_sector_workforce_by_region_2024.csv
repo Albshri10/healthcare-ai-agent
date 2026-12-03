@@ -1,0 +1,481 @@
+year,region,category,gender,nationality,workforce_count,unit,source_file,source_sha256
+2024,Riyadh,Allied health Personnel,Male,Saudi,11116,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Allied health Personnel,Male,Non-Saudi,4216,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Allied health Personnel,Male,Saudi,1000,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Allied health Personnel,Male,Non-Saudi,490,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Allied health Personnel,Male,Saudi,3972,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Allied health Personnel,Male,Non-Saudi,1669,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Allied health Personnel,Male,Saudi,579,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Allied health Personnel,Male,Non-Saudi,300,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Allied health Personnel,Male,Saudi,692,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Allied health Personnel,Male,Non-Saudi,623,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Allied health Personnel,Male,Saudi,1021,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Allied health Personnel,Male,Non-Saudi,457,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Allied health Personnel,Male,Saudi,2470,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Allied health Personnel,Male,Non-Saudi,1332,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Allied health Personnel,Male,Saudi,446,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Allied health Personnel,Male,Non-Saudi,389,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Allied health Personnel,Male,Saudi,223,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Allied health Personnel,Male,Non-Saudi,121,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Allied health Personnel,Male,Saudi,1083,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Allied health Personnel,Male,Non-Saudi,514,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Allied health Personnel,Male,Saudi,86,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Allied health Personnel,Male,Non-Saudi,54,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Allied health Personnel,Male,Saudi,355,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Allied health Personnel,Male,Non-Saudi,199,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Allied health Personnel,Male,Saudi,466,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Allied health Personnel,Male,Non-Saudi,195,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Allied health Personnel,Male,Saudi,76,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Allied health Personnel,Male,Non-Saudi,83,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Allied health Personnel,Male,Saudi,741,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Allied health Personnel,Male,Non-Saudi,190,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Allied health Personnel,Male,Saudi,452,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Allied health Personnel,Male,Non-Saudi,155,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Allied health Personnel,Male,Saudi,133,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Allied health Personnel,Male,Non-Saudi,67,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Allied health Personnel,Male,Saudi,105,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Allied health Personnel,Male,Non-Saudi,62,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Allied health Personnel,Male,Saudi,46,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Allied health Personnel,Male,Non-Saudi,29,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Allied health Personnel,Male,Saudi,64,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Allied health Personnel,Male,Non-Saudi,43,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Allied health Personnel,Female,Saudi,14190,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Allied health Personnel,Female,Non-Saudi,4302,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Allied health Personnel,Female,Saudi,2266,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Allied health Personnel,Female,Non-Saudi,309,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Allied health Personnel,Female,Saudi,8060,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Allied health Personnel,Female,Non-Saudi,1980,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Allied health Personnel,Female,Saudi,1135,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Allied health Personnel,Female,Non-Saudi,191,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Allied health Personnel,Female,Saudi,1427,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Allied health Personnel,Female,Non-Saudi,422,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Allied health Personnel,Female,Saudi,1196,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Allied health Personnel,Female,Non-Saudi,362,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Allied health Personnel,Female,Saudi,4952,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Allied health Personnel,Female,Non-Saudi,1427,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Allied health Personnel,Female,Saudi,1172,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Allied health Personnel,Female,Non-Saudi,314,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Allied health Personnel,Female,Saudi,207,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Allied health Personnel,Female,Non-Saudi,70,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Allied health Personnel,Female,Saudi,1515,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Allied health Personnel,Female,Non-Saudi,396,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Allied health Personnel,Female,Saudi,95,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Allied health Personnel,Female,Non-Saudi,39,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Allied health Personnel,Female,Saudi,742,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Allied health Personnel,Female,Non-Saudi,102,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Allied health Personnel,Female,Saudi,836,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Allied health Personnel,Female,Non-Saudi,122,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Allied health Personnel,Female,Saudi,210,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Allied health Personnel,Female,Non-Saudi,43,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Allied health Personnel,Female,Saudi,1725,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Allied health Personnel,Female,Non-Saudi,161,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Allied health Personnel,Female,Saudi,201,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Allied health Personnel,Female,Non-Saudi,122,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Allied health Personnel,Female,Saudi,179,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Allied health Personnel,Female,Non-Saudi,43,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Allied health Personnel,Female,Saudi,229,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Allied health Personnel,Female,Non-Saudi,52,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Allied health Personnel,Female,Saudi,87,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Allied health Personnel,Female,Non-Saudi,4,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Allied health Personnel,Female,Saudi,74,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Allied health Personnel,Female,Non-Saudi,33,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Dentists,Male,Saudi,1538,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Dentists,Male,Non-Saudi,2602,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Dentists,Male,Saudi,174,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Dentists,Male,Non-Saudi,351,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Dentists,Male,Saudi,486,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Dentists,Male,Non-Saudi,1046,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Dentists,Male,Saudi,120,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Dentists,Male,Non-Saudi,232,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Dentists,Male,Saudi,188,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Dentists,Male,Non-Saudi,449,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Dentists,Male,Saudi,168,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Dentists,Male,Non-Saudi,330,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Dentists,Male,Saudi,378,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Dentists,Male,Non-Saudi,747,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Dentists,Male,Saudi,117,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Dentists,Male,Non-Saudi,185,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Dentists,Male,Saudi,28,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Dentists,Male,Non-Saudi,83,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Dentists,Male,Saudi,223,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Dentists,Male,Non-Saudi,322,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Dentists,Male,Saudi,14,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Dentists,Male,Non-Saudi,56,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Dentists,Male,Saudi,54,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Dentists,Male,Non-Saudi,208,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Dentists,Male,Saudi,52,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Dentists,Male,Non-Saudi,124,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Dentists,Male,Saudi,16,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Dentists,Male,Non-Saudi,71,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Dentists,Male,Saudi,88,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Dentists,Male,Non-Saudi,125,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Dentists,Male,Saudi,71,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Dentists,Male,Non-Saudi,129,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Dentists,Male,Saudi,22,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Dentists,Male,Non-Saudi,53,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Dentists,Male,Saudi,48,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Dentists,Male,Non-Saudi,82,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Dentists,Male,Saudi,22,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Dentists,Male,Non-Saudi,48,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Dentists,Male,Saudi,12,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Dentists,Male,Non-Saudi,29,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Dentists,Female,Saudi,1277,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Dentists,Female,Non-Saudi,2162,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Dentists,Female,Saudi,159,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Dentists,Female,Non-Saudi,237,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Dentists,Female,Saudi,842,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Dentists,Female,Non-Saudi,850,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Dentists,Female,Saudi,33,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Dentists,Female,Non-Saudi,213,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Dentists,Female,Saudi,164,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Dentists,Female,Non-Saudi,247,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Dentists,Female,Saudi,103,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Dentists,Female,Non-Saudi,235,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Dentists,Female,Saudi,462,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Dentists,Female,Non-Saudi,537,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Dentists,Female,Saudi,105,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Dentists,Female,Non-Saudi,144,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Dentists,Female,Saudi,10,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Dentists,Female,Non-Saudi,60,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Dentists,Female,Saudi,169,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Dentists,Female,Non-Saudi,249,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Dentists,Female,Saudi,3,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Dentists,Female,Non-Saudi,48,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Dentists,Female,Saudi,45,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Dentists,Female,Non-Saudi,85,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Dentists,Female,Saudi,49,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Dentists,Female,Non-Saudi,100,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Dentists,Female,Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Dentists,Female,Non-Saudi,30,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Dentists,Female,Saudi,89,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Dentists,Female,Non-Saudi,172,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Dentists,Female,Saudi,11,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Dentists,Female,Non-Saudi,78,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Dentists,Female,Saudi,11,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Dentists,Female,Non-Saudi,62,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Dentists,Female,Saudi,17,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Dentists,Female,Non-Saudi,37,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Dentists,Female,Saudi,8,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Dentists,Female,Non-Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Dentists,Female,Saudi,5,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Dentists,Female,Non-Saudi,25,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Midwives,Male,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Midwives,Male,Non-Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Midwives,Female,Saudi,15,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Midwives,Female,Non-Saudi,1407,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Midwives,Female,Saudi,1,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Midwives,Female,Non-Saudi,41,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Midwives,Female,Saudi,9,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Midwives,Female,Non-Saudi,306,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Midwives,Female,Non-Saudi,46,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Midwives,Female,Saudi,1,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Midwives,Female,Non-Saudi,124,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Midwives,Female,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Midwives,Female,Non-Saudi,119,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Midwives,Female,Saudi,10,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Midwives,Female,Non-Saudi,402,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Midwives,Female,Non-Saudi,70,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Midwives,Female,Saudi,1,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Midwives,Female,Non-Saudi,5,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Midwives,Female,Non-Saudi,76,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Midwives,Female,Non-Saudi,4,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Midwives,Female,Saudi,1,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Midwives,Female,Non-Saudi,8,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Midwives,Female,Non-Saudi,54,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Midwives,Female,Non-Saudi,11,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Midwives,Female,Saudi,1,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Midwives,Female,Non-Saudi,45,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Midwives,Female,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Midwives,Female,Non-Saudi,21,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Midwives,Female,Non-Saudi,8,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Midwives,Female,Saudi,1,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Midwives,Female,Non-Saudi,10,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Midwives,Female,Non-Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Midwives,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Midwives,Female,Non-Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Nurses,Male,Saudi,2442,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Nurses,Male,Non-Saudi,4682,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Nurses,Male,Saudi,193,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Nurses,Male,Non-Saudi,317,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Nurses,Male,Saudi,732,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Nurses,Male,Non-Saudi,1380,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Nurses,Male,Saudi,59,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Nurses,Male,Non-Saudi,93,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Nurses,Male,Saudi,166,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Nurses,Male,Non-Saudi,346,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Nurses,Male,Saudi,204,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Nurses,Male,Non-Saudi,244,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Nurses,Male,Saudi,852,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Nurses,Male,Non-Saudi,3250,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Nurses,Male,Saudi,107,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Nurses,Male,Non-Saudi,408,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Nurses,Male,Saudi,100,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Nurses,Male,Non-Saudi,48,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Nurses,Male,Saudi,220,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Nurses,Male,Non-Saudi,296,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Nurses,Male,Saudi,8,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Nurses,Male,Non-Saudi,7,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Nurses,Male,Saudi,69,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Nurses,Male,Non-Saudi,134,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Nurses,Male,Saudi,30,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Nurses,Male,Non-Saudi,108,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Nurses,Male,Saudi,38,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Nurses,Male,Non-Saudi,51,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Nurses,Male,Saudi,126,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Nurses,Male,Non-Saudi,210,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Nurses,Male,Saudi,233,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Nurses,Male,Non-Saudi,47,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Nurses,Male,Saudi,15,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Nurses,Male,Non-Saudi,3,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Nurses,Male,Saudi,18,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Nurses,Male,Non-Saudi,7,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Nurses,Male,Saudi,11,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Nurses,Male,Non-Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Nurses,Male,Saudi,15,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Nurses,Male,Non-Saudi,11,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Nurses,Female,Saudi,696,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Nurses,Female,Non-Saudi,24779,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Nurses,Female,Saudi,71,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Nurses,Female,Non-Saudi,1541,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Nurses,Female,Saudi,682,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Nurses,Female,Non-Saudi,8655,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Nurses,Female,Saudi,13,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Nurses,Female,Non-Saudi,952,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Nurses,Female,Saudi,107,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Nurses,Female,Non-Saudi,2247,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Nurses,Female,Saudi,28,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Nurses,Female,Non-Saudi,1971,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Nurses,Female,Saudi,945,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Nurses,Female,Non-Saudi,8123,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Nurses,Female,Saudi,170,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Nurses,Female,Non-Saudi,2066,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Nurses,Female,Saudi,9,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Nurses,Female,Non-Saudi,350,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Nurses,Female,Saudi,75,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Nurses,Female,Non-Saudi,3117,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Nurses,Female,Saudi,4,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Nurses,Female,Non-Saudi,154,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Nurses,Female,Saudi,20,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Nurses,Female,Non-Saudi,548,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Nurses,Female,Saudi,10,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Nurses,Female,Non-Saudi,753,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Nurses,Female,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Nurses,Female,Non-Saudi,193,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Nurses,Female,Saudi,19,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Nurses,Female,Non-Saudi,860,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Nurses,Female,Saudi,9,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Nurses,Female,Non-Saudi,439,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Nurses,Female,Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Nurses,Female,Non-Saudi,132,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Nurses,Female,Saudi,3,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Nurses,Female,Non-Saudi,234,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Nurses,Female,Saudi,5,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Nurses,Female,Non-Saudi,67,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Nurses,Female,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Nurses,Female,Non-Saudi,120,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Pharmacists,Male,Saudi,3043,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Pharmacists,Male,Non-Saudi,7798,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Pharmacists,Male,Saudi,174,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Pharmacists,Male,Non-Saudi,1135,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Pharmacists,Male,Saudi,1158,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Pharmacists,Male,Non-Saudi,3701,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Pharmacists,Male,Saudi,89,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Pharmacists,Male,Non-Saudi,560,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Pharmacists,Male,Saudi,199,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Pharmacists,Male,Non-Saudi,1181,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Pharmacists,Male,Saudi,158,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Pharmacists,Male,Non-Saudi,824,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Pharmacists,Male,Saudi,608,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Pharmacists,Male,Non-Saudi,2311,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Pharmacists,Male,Saudi,217,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Pharmacists,Male,Non-Saudi,456,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Pharmacists,Male,Saudi,23,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Pharmacists,Male,Non-Saudi,193,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Pharmacists,Male,Saudi,257,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Pharmacists,Male,Non-Saudi,948,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Pharmacists,Male,Saudi,12,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Pharmacists,Male,Non-Saudi,135,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Pharmacists,Male,Saudi,83,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Pharmacists,Male,Non-Saudi,416,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Pharmacists,Male,Saudi,80,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Pharmacists,Male,Non-Saudi,511,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Pharmacists,Male,Saudi,15,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Pharmacists,Male,Non-Saudi,156,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Pharmacists,Male,Saudi,154,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Pharmacists,Male,Non-Saudi,837,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Pharmacists,Male,Saudi,57,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Pharmacists,Male,Non-Saudi,318,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Pharmacists,Male,Saudi,35,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Pharmacists,Male,Non-Saudi,147,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Pharmacists,Male,Saudi,10,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Pharmacists,Male,Non-Saudi,151,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Pharmacists,Male,Saudi,13,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Pharmacists,Male,Non-Saudi,74,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Pharmacists,Male,Saudi,9,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Pharmacists,Male,Non-Saudi,114,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Pharmacists,Female,Saudi,2715,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Pharmacists,Female,Non-Saudi,869,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Pharmacists,Female,Saudi,220,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Pharmacists,Female,Non-Saudi,67,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Pharmacists,Female,Saudi,1286,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Pharmacists,Female,Non-Saudi,422,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Pharmacists,Female,Saudi,101,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Pharmacists,Female,Non-Saudi,42,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Pharmacists,Female,Saudi,186,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Pharmacists,Female,Non-Saudi,74,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Pharmacists,Female,Saudi,185,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Pharmacists,Female,Non-Saudi,42,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Pharmacists,Female,Saudi,775,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Pharmacists,Female,Non-Saudi,216,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Pharmacists,Female,Saudi,308,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Pharmacists,Female,Non-Saudi,54,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Pharmacists,Female,Saudi,11,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Pharmacists,Female,Non-Saudi,11,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Pharmacists,Female,Saudi,311,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Pharmacists,Female,Non-Saudi,79,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Pharmacists,Female,Saudi,5,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Pharmacists,Female,Non-Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Pharmacists,Female,Saudi,79,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Pharmacists,Female,Non-Saudi,21,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Pharmacists,Female,Saudi,103,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Pharmacists,Female,Non-Saudi,19,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Pharmacists,Female,Saudi,29,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Pharmacists,Female,Non-Saudi,8,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Pharmacists,Female,Saudi,207,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Pharmacists,Female,Non-Saudi,22,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Pharmacists,Female,Saudi,10,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Pharmacists,Female,Non-Saudi,19,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Pharmacists,Female,Saudi,7,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Pharmacists,Female,Non-Saudi,3,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Pharmacists,Female,Saudi,37,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Pharmacists,Female,Non-Saudi,5,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Pharmacists,Female,Saudi,13,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Pharmacists,Female,Non-Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Pharmacists,Female,Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Pharmacists,Female,Non-Saudi,14,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Physicians,Male,Saudi,1138,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Physicians,Male,Non-Saudi,6769,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Physicians,Male,Saudi,99,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Physicians,Male,Non-Saudi,972,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Physicians,Male,Saudi,709,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Physicians,Male,Non-Saudi,3881,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Physicians,Male,Saudi,42,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Physicians,Male,Non-Saudi,416,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Physicians,Male,Saudi,83,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Physicians,Male,Non-Saudi,993,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Physicians,Male,Saudi,45,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Physicians,Male,Non-Saudi,641,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Physicians,Male,Saudi,517,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Physicians,Male,Non-Saudi,3316,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Physicians,Male,Saudi,82,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Physicians,Male,Non-Saudi,679,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Physicians,Male,Saudi,5,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Physicians,Male,Non-Saudi,183,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Physicians,Male,Saudi,98,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Physicians,Male,Non-Saudi,860,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Physicians,Male,Saudi,4,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Physicians,Male,Non-Saudi,62,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Physicians,Male,Saudi,29,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Physicians,Male,Non-Saudi,279,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Physicians,Male,Saudi,9,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Physicians,Male,Non-Saudi,345,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Physicians,Male,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Physicians,Male,Non-Saudi,108,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Physicians,Male,Saudi,24,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Physicians,Male,Non-Saudi,416,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Physicians,Male,Saudi,13,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Physicians,Male,Non-Saudi,164,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Physicians,Male,Saudi,7,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Physicians,Male,Non-Saudi,54,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Physicians,Male,Saudi,4,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Physicians,Male,Non-Saudi,100,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Physicians,Male,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Physicians,Male,Non-Saudi,38,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Physicians,Male,Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Physicians,Male,Non-Saudi,64,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Physicians,Female,Saudi,469,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Riyadh,Physicians,Female,Non-Saudi,5265,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Physicians,Female,Saudi,53,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,The Holy Capital,Physicians,Female,Non-Saudi,590,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Physicians,Female,Saudi,449,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jeddah,Physicians,Female,Non-Saudi,2460,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Physicians,Female,Saudi,6,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Taif,Physicians,Female,Non-Saudi,367,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Physicians,Female,Saudi,26,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Madinah,Physicians,Female,Non-Saudi,673,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Physicians,Female,Saudi,11,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qassim,Physicians,Female,Non-Saudi,504,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Physicians,Female,Saudi,324,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Eastern,Physicians,Female,Non-Saudi,2073,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Physicians,Female,Saudi,23,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Ahsa,Physicians,Female,Non-Saudi,344,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Physicians,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hafr Al Batin,Physicians,Female,Non-Saudi,113,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Physicians,Female,Saudi,16,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Asir,Physicians,Female,Non-Saudi,641,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Physicians,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Bishah,Physicians,Female,Non-Saudi,79,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Physicians,Female,Saudi,8,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Tabuk,Physicians,Female,Non-Saudi,172,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Physicians,Female,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Hail,Physicians,Female,Non-Saudi,233,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Physicians,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Northern Borders,Physicians,Female,Non-Saudi,73,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Physicians,Female,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Jazan,Physicians,Female,Non-Saudi,357,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Physicians,Female,Saudi,3,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Najran,Physicians,Female,Non-Saudi,162,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Physicians,Female,Saudi,1,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Baha,Physicians,Female,Non-Saudi,63,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Physicians,Female,Saudi,2,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Al Jouf,Physicians,Female,Non-Saudi,72,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Physicians,Female,Saudi,1,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qurayyat,Physicians,Female,Non-Saudi,33,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Physicians,Female,Saudi,0,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16
+2024,Qunfudah,Physicians,Female,Non-Saudi,49,count,Health Manpower in the Private Sector.csv,ef0841df717737ef8168b9096ced79123ac895624bf5624d61686fcbea99be16

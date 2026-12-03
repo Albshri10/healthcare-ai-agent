@@ -1,0 +1,289 @@
+year,institution,institution_block_row,source_row,program,college_heading,gender,nationality,graduate_count,unit,source_file,source_sha256
+2024,ALMAAREFA UNIVERSITY,2,3,College of Medicine,,Male,Saudi,33,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,3,College of Medicine,,Female,Saudi,42,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,3,College of Medicine,,Male,Non-Saudi,10,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,3,College of Medicine,,Female,Non-Saudi,9,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,4,College of Pharmacy,,Male,Saudi,13,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,4,College of Pharmacy,,Female,Saudi,17,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,4,College of Pharmacy,,Male,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,4,College of Pharmacy,,Female,Non-Saudi,7,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,6,Respiratory Care,College of Applied Medical Sciences,Male,Saudi,16,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,6,Respiratory Care,College of Applied Medical Sciences,Female,Saudi,31,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,6,Respiratory Care,College of Applied Medical Sciences,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,6,Respiratory Care,College of Applied Medical Sciences,Female,Non-Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,7,Anesthesia,College of Applied Medical Sciences,Male,Saudi,16,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,7,Anesthesia,College of Applied Medical Sciences,Female,Saudi,24,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,7,Anesthesia,College of Applied Medical Sciences,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,7,Anesthesia,College of Applied Medical Sciences,Female,Non-Saudi,8,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,8,Nursing,College of Applied Medical Sciences,Male,Saudi,27,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,8,Nursing,College of Applied Medical Sciences,Female,Saudi,32,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,8,Nursing,College of Applied Medical Sciences,Male,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,8,Nursing,College of Applied Medical Sciences,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,9,Emergency Medical Services,College of Applied Medical Sciences,Male,Saudi,10,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,9,Emergency Medical Services,College of Applied Medical Sciences,Female,Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,9,Emergency Medical Services,College of Applied Medical Sciences,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,9,Emergency Medical Services,College of Applied Medical Sciences,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,10,Health Information Systems,College of Applied Medical Sciences,Male,Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,10,Health Information Systems,College of Applied Medical Sciences,Female,Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,10,Health Information Systems,College of Applied Medical Sciences,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMAAREFA UNIVERSITY,2,10,Health Information Systems,College of Applied Medical Sciences,Female,Non-Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,12,College of Dentistry,,Male,Saudi,16,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,12,College of Dentistry,,Female,Saudi,26,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,12,College of Dentistry,,Male,Non-Saudi,13,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,12,College of Dentistry,,Female,Non-Saudi,30,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,13,College of Pharmacy,,Male,Saudi,12,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,13,College of Pharmacy,,Female,Saudi,9,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,13,College of Pharmacy,,Male,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,13,College of Pharmacy,,Female,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,14,College of Nursing,,Male,Saudi,15,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,14,College of Nursing,,Female,Saudi,88,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,14,College of Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,14,College of Nursing,,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,16,Dental Assistant,College of Applied Medical Sciences,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,16,Dental Assistant,College of Applied Medical Sciences,Female,Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,16,Dental Assistant,College of Applied Medical Sciences,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,16,Dental Assistant,College of Applied Medical Sciences,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,17,Dental Technology,College of Applied Medical Sciences,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,17,Dental Technology,College of Applied Medical Sciences,Female,Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,17,Dental Technology,College of Applied Medical Sciences,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,17,Dental Technology,College of Applied Medical Sciences,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,18,Medical Laboratories,College of Applied Medical Sciences,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,18,Medical Laboratories,College of Applied Medical Sciences,Female,Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,18,Medical Laboratories,College of Applied Medical Sciences,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,18,Medical Laboratories,College of Applied Medical Sciences,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,19,Oral & Dental Health,College of Applied Medical Sciences,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,19,Oral & Dental Health,College of Applied Medical Sciences,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,19,Oral & Dental Health,College of Applied Medical Sciences,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,RIYADH ELM UNIVERSITY,11,19,Oral & Dental Health,College of Applied Medical Sciences,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,21,College of Medicine,,Male,Saudi,10,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,21,College of Medicine,,Female,Saudi,21,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,21,College of Medicine,,Male,Non-Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,21,College of Medicine,,Female,Non-Saudi,7,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,22,College of Dentistry,,Male,Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,22,College of Dentistry,,Female,Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,22,College of Dentistry,,Male,Non-Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,22,College of Dentistry,,Female,Non-Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,24,Respiratory Therapy,College of Pharmacy &  Applied Medical Sciences,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,24,Respiratory Therapy,College of Pharmacy &  Applied Medical Sciences,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,24,Respiratory Therapy,College of Pharmacy &  Applied Medical Sciences,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,24,Respiratory Therapy,College of Pharmacy &  Applied Medical Sciences,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,25,Nursing,College of Pharmacy &  Applied Medical Sciences,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,25,Nursing,College of Pharmacy &  Applied Medical Sciences,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,25,Nursing,College of Pharmacy &  Applied Medical Sciences,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Uloom University,20,25,Nursing,College of Pharmacy &  Applied Medical Sciences,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,AL-FAISAL UNIVERSITY,26,27,College of Medicine,,Male,Saudi,24,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,AL-FAISAL UNIVERSITY,26,27,College of Medicine,,Female,Saudi,48,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,AL-FAISAL UNIVERSITY,26,27,College of Medicine,,Male,Non-Saudi,32,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,AL-FAISAL UNIVERSITY,26,27,College of Medicine,,Female,Non-Saudi,46,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,AL-FAISAL UNIVERSITY,26,28,College of Pharmacy,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,AL-FAISAL UNIVERSITY,26,28,College of Pharmacy,,Female,Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,AL-FAISAL UNIVERSITY,26,28,College of Pharmacy,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,AL-FAISAL UNIVERSITY,26,28,College of Pharmacy,,Female,Non-Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAHAD BIN SULTAN UNIVERSITY,29,30,College of Medicine,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAHAD BIN SULTAN UNIVERSITY,29,30,College of Medicine,,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAHAD BIN SULTAN UNIVERSITY,29,30,College of Medicine,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAHAD BIN SULTAN UNIVERSITY,29,30,College of Medicine,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,32,College of Medicine,,Male,Saudi,27,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,32,College of Medicine,,Female,Saudi,13,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,32,College of Medicine,,Male,Non-Saudi,273,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,32,College of Medicine,,Female,Non-Saudi,50,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,33,College of Nursing,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,33,College of Nursing,,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,33,College of Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,33,College of Nursing,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,34,College of Applied Medical Sciences -Laboratories,,Male,Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,34,College of Applied Medical Sciences -Laboratories,,Female,Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,34,College of Applied Medical Sciences -Laboratories,,Male,Non-Saudi,25,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Rajhi Coolleges,31,34,College of Applied Medical Sciences -Laboratories,,Female,Non-Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,36,College of Medicine,,Male,Saudi,53,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,36,College of Medicine,,Female,Saudi,74,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,36,College of Medicine,,Male,Non-Saudi,18,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,36,College of Medicine,,Female,Non-Saudi,25,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,37,College of Dentistry,,Male,Saudi,7,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,37,College of Dentistry,,Female,Saudi,30,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,37,College of Dentistry,,Male,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,37,College of Dentistry,,Female,Non-Saudi,14,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,38,College of Pharmacy,,Male,Saudi,12,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,38,College of Pharmacy,,Female,Saudi,20,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,38,College of Pharmacy,,Male,Non-Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,38,College of Pharmacy,,Female,Non-Saudi,13,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,39,College of Nursing,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,39,College of Nursing,,Female,Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,39,College of Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,IBN SINA COLLEGE,35,39,College of Nursing,,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,41,Health Administration,,Male,Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,41,Health Administration,,Female,Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,41,Health Administration,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,41,Health Administration,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,42,Nursing,,Male,Saudi,7,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,42,Nursing,,Female,Saudi,29,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,42,Nursing,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,42,Nursing,,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,43,Medicine,,Male,Saudi,9,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,43,Medicine,,Female,Saudi,30,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,43,Medicine,,Male,Non-Saudi,9,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,43,Medicine,,Female,Non-Saudi,15,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,44,Respiratory Therapy,,Male,Saudi,9,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,44,Respiratory Therapy,,Female,Saudi,28,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,44,Respiratory Therapy,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,44,Respiratory Therapy,,Female,Non-Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,45,Physiotherapy,,Male,Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,45,Physiotherapy,,Female,Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,45,Physiotherapy,,Male,Non-Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,45,Physiotherapy,,Female,Non-Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,46,Occupational Therapy,,Male,Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,46,Occupational Therapy,,Female,Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,46,Occupational Therapy,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,46,Occupational Therapy,,Female,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,47,Radiology,,Male,Saudi,6,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,47,Radiology,,Female,Saudi,10,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,47,Radiology,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,47,Radiology,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,48,Pharmacy,,Male,Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,48,Pharmacy,,Female,Saudi,8,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,48,Pharmacy,,Male,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,48,Pharmacy,,Female,Non-Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,49,General Dentistary,,Male,Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,49,General Dentistary,,Female,Saudi,6,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,49,General Dentistary,,Male,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - JEDDAH,40,49,General Dentistary,,Female,Non-Saudi,7,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,51,Health Administration,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,51,Health Administration,,Female,Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,51,Health Administration,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,51,Health Administration,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,52,Nursing,,Male,Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,52,Nursing,,Female,Saudi,6,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,52,Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,52,Nursing,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,53,Medicine,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,53,Medicine,,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,53,Medicine,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,53,Medicine,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,54,Respiratory Therapy,,Male,Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,54,Respiratory Therapy,,Female,Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,54,Respiratory Therapy,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,BATARJI MEDICAL COLLEGE - Asir,50,54,Respiratory Therapy,,Female,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,56,College of Medicine,,Male,Saudi,11,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,56,College of Medicine,,Female,Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,56,College of Medicine,,Male,Non-Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,56,College of Medicine,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,57,College of Dentistry,,Male,Saudi,10,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,57,College of Dentistry,,Female,Saudi,8,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,57,College of Dentistry,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,57,College of Dentistry,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,58,College of Nursing,,Male,Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,58,College of Nursing,,Female,Saudi,17,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,58,College of Nursing,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,55,58,College of Nursing,,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,60,College of Medicine,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,60,College of Medicine,,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,60,College of Medicine,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,60,College of Medicine,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,61,College of Dentistry,,Male,Saudi,78,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,61,College of Dentistry,,Female,Saudi,74,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,61,College of Dentistry,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,61,College of Dentistry,,Female,Non-Saudi,6,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,62,College of Nursing,,Male,Saudi,10,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,62,College of Nursing,,Female,Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,62,College of Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,VISION COLLEGE - RIYADH,59,62,College of Nursing,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMOSA COLLEGE FOR HEALTH SCIENCES,63,64,Nursing,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMOSA COLLEGE FOR HEALTH SCIENCES,63,64,Nursing,,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMOSA COLLEGE FOR HEALTH SCIENCES,63,64,Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMOSA COLLEGE FOR HEALTH SCIENCES,63,64,Nursing,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMOSA COLLEGE FOR HEALTH SCIENCES,63,65,Health Informatics Management,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMOSA COLLEGE FOR HEALTH SCIENCES,63,65,Health Informatics Management,,Female,Saudi,107,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMOSA COLLEGE FOR HEALTH SCIENCES,63,65,Health Informatics Management,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALMOSA COLLEGE FOR HEALTH SCIENCES,63,65,Health Informatics Management,,Female,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,67,Nursing,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,67,Nursing,,Female,Saudi,54,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,67,Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,67,Nursing,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,68,Medical Laboratories,,Male,Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,68,Medical Laboratories,,Female,Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,68,Medical Laboratories,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,68,Medical Laboratories,,Female,Non-Saudi,9,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,69,Medicine & Surgery,,Male,Saudi,20,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,69,Medicine & Surgery,,Female,Saudi,60,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,69,Medicine & Surgery,,Male,Non-Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,69,Medicine & Surgery,,Female,Non-Saudi,14,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,70,Pharmacy,,Male,Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,70,Pharmacy,,Female,Saudi,8,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,70,Pharmacy,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,FAQIH COLLEGE FOR MEDICAL SCIENCES,66,70,Pharmacy,,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,72,Nursing,,Male,Saudi,26,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,72,Nursing,,Female,Saudi,67,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,72,Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,72,Nursing,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,73,Pharmacy,,Male,Saudi,9,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,73,Pharmacy,,Female,Saudi,40,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,73,Pharmacy,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,73,Pharmacy,,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,74,Medical Laboratories,,Male,Saudi,6,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,74,Medical Laboratories,,Female,Saudi,27,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,74,Medical Laboratories,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,74,Medical Laboratories,,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,75,Physiotherapy,,Male,Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,75,Physiotherapy,,Female,Saudi,15,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,75,Physiotherapy,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,75,Physiotherapy,,Female,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,76,Respiratory Therapy,,Male,Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,76,Respiratory Therapy,,Female,Saudi,63,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,76,Respiratory Therapy,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,MOHAMMED AL-MANA COLLEGE FOR MEDICAL SCIENCES,71,76,Respiratory Therapy,,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,78,College of Medicine,,Male,Saudi,11,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,78,College of Medicine,,Female,Saudi,49,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,78,College of Medicine,,Male,Non-Saudi,6,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,78,College of Medicine,,Female,Non-Saudi,7,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,79,College of Health Sciences & Nusing (Clinical Pharmacy),,Male,Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,79,College of Health Sciences & Nusing (Clinical Pharmacy),,Female,Saudi,7,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,79,College of Health Sciences & Nusing (Clinical Pharmacy),,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,79,College of Health Sciences & Nusing (Clinical Pharmacy),,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,80,College of Health Sciences & Nusing (Nursing),,Male,Saudi,14,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,80,College of Health Sciences & Nusing (Nursing),,Female,Saudi,81,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,80,College of Health Sciences & Nusing (Nursing),,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,80,College of Health Sciences & Nusing (Nursing),,Female,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,81,College of Health Sciences & Nusing (Anesthesia),,Male,Saudi,10,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,81,College of Health Sciences & Nusing (Anesthesia),,Female,Saudi,38,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,81,College of Health Sciences & Nusing (Anesthesia),,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,ALRAYYAN PRIVATE COLLEGES - MEDINA,77,81,College of Health Sciences & Nusing (Anesthesia),,Female,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Mustaqbal University - Buraidah,82,83,College of Dentistry,,Male,Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Mustaqbal University - Buraidah,82,83,College of Dentistry,,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Mustaqbal University - Buraidah,82,83,College of Dentistry,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Mustaqbal University - Buraidah,82,83,College of Dentistry,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Hekma University,84,85,"College of Education, Health and Behavioral Sciences",,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Hekma University,84,85,"College of Education, Health and Behavioral Sciences",,Female,Saudi,9,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Hekma University,84,85,"College of Education, Health and Behavioral Sciences",,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Dar Al-Hekma University,84,85,"College of Education, Health and Behavioral Sciences",,Female,Non-Saudi,8,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Ghad Colleges of Applied Medical Sciences,86,87,College of Applied Medical Sciences,,Male,Saudi,168,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Ghad Colleges of Applied Medical Sciences,86,87,College of Applied Medical Sciences,,Female,Saudi,155,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Ghad Colleges of Applied Medical Sciences,86,87,College of Applied Medical Sciences,,Male,Non-Saudi,5,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Ghad Colleges of Applied Medical Sciences,86,87,College of Applied Medical Sciences,,Female,Non-Saudi,6,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,89,College of Applied Medical Sciences,,Male,Saudi,47,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,89,College of Applied Medical Sciences,,Female,Saudi,39,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,89,College of Applied Medical Sciences,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,89,College of Applied Medical Sciences,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,91,Pharmacy,,Male,Saudi,32,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,91,Pharmacy,,Female,Saudi,10,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,91,Pharmacy,,Male,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,91,Pharmacy,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,92,Dentistary,,Male,Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,92,Dentistary,,Female,Saudi,4,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,92,Dentistary,,Male,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Buraidah Private Colleges,88,92,Dentistary,,Female,Non-Saudi,1,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Riyada Private College for Health Sciences,93,94,Al Riyada College for Health Sciences,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Riyada Private College for Health Sciences,93,94,Al Riyada College for Health Sciences,,Female,Saudi,151,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Riyada Private College for Health Sciences,93,94,Al Riyada College for Health Sciences,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Al Riyada Private College for Health Sciences,93,94,Al Riyada College for Health Sciences,,Female,Non-Saudi,13,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Northern Private College for Nursing,95,96,Al-Shamal College for Nursing,,Male,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Northern Private College for Nursing,95,96,Al-Shamal College for Nursing,,Female,Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Northern Private College for Nursing,95,96,Al-Shamal College for Nursing,,Male,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,Northern Private College for Nursing,95,96,Al-Shamal College for Nursing,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,INAYA College for Medical Sciences,97,98,College of Applied Medical Sciences,,Male,Saudi,90,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,INAYA College for Medical Sciences,97,98,College of Applied Medical Sciences,,Female,Saudi,108,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,INAYA College for Medical Sciences,97,98,College of Applied Medical Sciences,,Male,Non-Saudi,3,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,INAYA College for Medical Sciences,97,98,College of Applied Medical Sciences,,Female,Non-Saudi,13,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,INAYA College for Medical Sciences,97,99,College of Nursing,,Male,Saudi,20,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,INAYA College for Medical Sciences,97,99,College of Nursing,,Female,Saudi,94,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,INAYA College for Medical Sciences,97,99,College of Nursing,,Male,Non-Saudi,2,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d
+2024,INAYA College for Medical Sciences,97,99,College of Nursing,,Female,Non-Saudi,0,count,Graduates_in_Private_Health_College.xlsx,10196bb6f659b95c614f337c6c9e3d64a8cd59296c86f32a9da3ce37dbbd7e9d

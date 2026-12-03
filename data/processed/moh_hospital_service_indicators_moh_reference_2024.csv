@@ -1,0 +1,7 @@
+year,reference_name,source_row,indicator_code,indicator_name,indicator_value,unit,scope,source_file,source_sha256
+2024,MOH Indicator,22,bor_overall,BOR %,57.9,percent,MoH published indicator,MoH_hospital_service_indicators_by_cluster_2024.xlsx,7965b197f77a87752d80d9415fa6b0ecf0ed8454b2ca59b9c175daf5d9d4a1a1
+2024,MOH Indicator,22,bor_nicu,BOR for ICUs (NICU),67.1,percent,MoH published indicator,MoH_hospital_service_indicators_by_cluster_2024.xlsx,7965b197f77a87752d80d9415fa6b0ecf0ed8454b2ca59b9c175daf5d9d4a1a1
+2024,MOH Indicator,22,bor_picu,BOR for ICUs (PICU),70.75,percent,MoH published indicator,MoH_hospital_service_indicators_by_cluster_2024.xlsx,7965b197f77a87752d80d9415fa6b0ecf0ed8454b2ca59b9c175daf5d9d4a1a1
+2024,MOH Indicator,22,bor_icu,BOR for ICUs (ICU),57.9,percent,MoH published indicator,MoH_hospital_service_indicators_by_cluster_2024.xlsx,7965b197f77a87752d80d9415fa6b0ecf0ed8454b2ca59b9c175daf5d9d4a1a1
+2024,MOH Indicator,22,btr_monthly,BTR / month,3,turnovers_per_bed_per_month,MoH published indicator,MoH_hospital_service_indicators_by_cluster_2024.xlsx,7965b197f77a87752d80d9415fa6b0ecf0ed8454b2ca59b9c175daf5d9d4a1a1
+2024,MOH Indicator,22,alos_days,ALOS (days),6,days,MoH published indicator,MoH_hospital_service_indicators_by_cluster_2024.xlsx,7965b197f77a87752d80d9415fa6b0ecf0ed8454b2ca59b9c175daf5d9d4a1a1

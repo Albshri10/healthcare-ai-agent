@@ -1,0 +1,115 @@
+{
+  "description": "Legacy processed-data source lineage",
+  "lineage_level": "file",
+  "note": "Links processed files to original sources. Does not independently prove individual transformations.",
+  "datasets": [
+    {
+      "processed_file": "data/processed/inpatients_admission_rate.csv",
+      "processed_sha256": "1e1e9777cbd25fc26fa2cfcba66c8e0f22931fbff4273ab6489e0d19106d3bfb",
+      "raw_source": "data/raw/Inpatients_in_Health_Sectors_Hospitals__KSA.csv",
+      "raw_sha256": "bff20ff432849b7d3a50b022baac5fd1976324abbb8b9fbf9b8bd8c5938b4fb5",
+      "year_coverage": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "record_count": 5,
+      "unit": "admissions_per_100_persons",
+      "database_table": "core.fact_inpatients_admission_rate",
+      "database_source_file_value": "inpatients_admission_rate.csv",
+      "lineage_level": "file"
+    },
+    {
+      "processed_file": "data/processed/inpatients_by_sector.csv",
+      "processed_sha256": "e152b5dcf506495a37e0b41eaa0b7cb0171a65be5a04de7195c1938787bbd349",
+      "raw_source": "data/raw/Inpatients_in_Health_Sectors_Hospitals__KSA.csv",
+      "raw_sha256": "bff20ff432849b7d3a50b022baac5fd1976324abbb8b9fbf9b8bd8c5938b4fb5",
+      "year_coverage": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "record_count": 15,
+      "unit": "count",
+      "database_table": "core.fact_inpatients_by_sector",
+      "database_source_file_value": "inpatients_by_sector.csv",
+      "lineage_level": "file"
+    },
+    {
+      "processed_file": "data/processed/inpatients_total.csv",
+      "processed_sha256": "189f38a134f6d5094f81680b74168fb5b859ee2203a1c9f20c40c6b5f5858fa9",
+      "raw_source": "data/raw/Inpatients_in_Health_Sectors_Hospitals__KSA.csv",
+      "raw_sha256": "bff20ff432849b7d3a50b022baac5fd1976324abbb8b9fbf9b8bd8c5938b4fb5",
+      "year_coverage": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "record_count": 5,
+      "unit": "count",
+      "database_table": "core.fact_inpatients_total",
+      "database_source_file_value": "inpatients_total.csv",
+      "lineage_level": "file"
+    },
+    {
+      "processed_file": "data/processed/workforce_category_totals.csv",
+      "processed_sha256": "7e854090503e93f50e8d0fef0a4d979075421d52b5659a67e71d3c108cead1c4",
+      "raw_source": "data/raw/PHC_Health_Workforce__MoH___Last_5_Years.csv",
+      "raw_sha256": "32a9ead6ed02c250c7ec2bf79b34c4b3282e88e60696a078d410e8828968df2d",
+      "year_coverage": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "record_count": 30,
+      "unit": "count",
+      "database_table": null,
+      "database_source_file_value": null,
+      "lineage_level": "file"
+    },
+    {
+      "processed_file": "data/processed/workforce_combined_categories.csv",
+      "processed_sha256": "6fa5c027caf0a95190a1c40903d30609acd3f25b9a303b65cd552f6fd94b3e00",
+      "raw_source": "data/raw/PHC_Health_Workforce__MoH___Last_5_Years.csv",
+      "raw_sha256": "32a9ead6ed02c250c7ec2bf79b34c4b3282e88e60696a078d410e8828968df2d",
+      "year_coverage": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "record_count": 30,
+      "unit": "count",
+      "database_table": null,
+      "database_source_file_value": null,
+      "lineage_level": "file"
+    },
+    {
+      "processed_file": "data/processed/workforce_detail.csv",
+      "processed_sha256": "46d08dd5286607990cc81b20ed02905974d47fda52be8cf2f376112703bcdc99",
+      "raw_source": "data/raw/PHC_Health_Workforce__MoH___Last_5_Years.csv",
+      "raw_sha256": "32a9ead6ed02c250c7ec2bf79b34c4b3282e88e60696a078d410e8828968df2d",
+      "year_coverage": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "record_count": 60,
+      "unit": "count",
+      "database_table": "core.fact_workforce_detail",
+      "database_source_file_value": "workforce_detail.csv",
+      "lineage_level": "file"
+    }
+  ]
+}

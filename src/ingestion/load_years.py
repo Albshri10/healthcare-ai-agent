@@ -22,12 +22,20 @@ def collect_years():
     years = set()
 
     for filename in EXPECTED_FILES:
-        file_path = PROCESSED_DIR / filename
-
-        if not file_path.is_file():
+        if not (PROCESSED_DIR / filename).is_file():
             raise FileNotFoundError(
                 f"Missing file: {filename}"
             )
+
+    processed_files = sorted(PROCESSED_DIR.glob("*.csv"))
+
+    if not processed_files:
+        raise FileNotFoundError(
+            "No processed CSV files found"
+        )
+
+    for file_path in processed_files:
+        filename = file_path.name
 
         with file_path.open(
             encoding="utf-8-sig",
