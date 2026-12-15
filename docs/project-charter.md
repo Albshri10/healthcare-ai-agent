@@ -38,7 +38,7 @@ in response to user questions.
 
 ## In scope
 
-- The eight supplied healthcare datasets
+- The nine supplied healthcare datasets
 - Data quality checks and standardization
 - SQL storage and queries
 - Descriptive and diagnostic analysis
