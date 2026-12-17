@@ -15,7 +15,7 @@ import pandas as pd
 from src.agent import intent_parser
 from src.agent.contracts import AnnualResult
 from src.agent.forecasting_tool import ForecastComparison
-from src.agent.intent_parser import QuestionTurn
+from src.agent.intent_parser import QuestionTurn, ScopeHint, clarification_scope
 
 
 Language = Literal["ar", "en"]
@@ -178,30 +178,31 @@ def _abstention(row: AnnualResult, ar: bool) -> str:
     return f"No forecast was issued for {metric} in {year}. {detail}"
 
 
-def _clarify(question: str, turn: QuestionTurn, ar: bool) -> str:
-    missing = turn.result.missing_fields
-    year = turn.parsed.checked.year if turn.parsed else None
-    text = question.casefold()
+def clarification_prompt(missing: tuple[str, ...], year: int | None, scope: ScopeHint, *, ar: bool) -> str:
+    """Use the same choice for the visible question and the optional session."""
     prompts = []
     if "target" in missing:
-        staff = re.search(r"موظف|عاملين|عاملون|موظفي|كوادر|القوى العاملة|staff|workforce|employees?|workers?", text)
-        patients = re.search(r"منو[ّ]?م|inpatient", text)
-        if staff and patients:
+        if scope == "mixed":
             return ("عدد المنوّمين يشمل مستشفيات المملكة بجميع القطاعات، وعدد العاملين يخص "
                     "مراكز الرعاية الأولية التابعة للوزارة. اختلاف النطاقين يمنع استنتاج علاقة سببية "
                     "من هذين المؤشرين وحدهما. أيّ المؤشرين تريد تحليله؟" if ar else
                     "Inpatients cover all Saudi hospital sectors. Staffing covers Ministry of Health "
                     "primary care centers. These two series alone cannot establish causation. "
                     "Which metric would you like to examine?")
-        if re.search(r"discharge|الخروج|admission rate|معدل الدخول|per 100|لكل (?:١٠٠|100)|private|الخاص", text):
+        if scope == "unsupported_workforce":
+            return ("هذا الطلب خارج نطاق التحليل السنوي الحالي. بيانات العاملين السنوية المتاحة تخص "
+                    "مراكز الرعاية الصحية الأولية التابعة لوزارة الصحة فقط." if ar else
+                    "That request is outside the current annual analysis. Annual staffing counts "
+                    "cover only Ministry of Health primary care centers.")
+        if scope == "unsupported":
             return ("هذا المؤشر خارج نطاق التحليل السنوي الحالي. أستطيع عرض عدد المنوّمين في "
                     "مستشفيات المملكة أو عدد العاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة." if ar
                     else "This measure is outside the current annual analysis. I can report inpatient "
                     "counts across Saudi hospitals or staffing at Ministry of Health primary care centers.")
-        if staff:
+        if scope == "total_workforce":
             prompts.append("هل تقصد العاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة؟" if ar
                            else "Do you mean staff at Ministry of Health primary care centers?")
-        elif patients:
+        elif scope == "total_inpatients":
             prompts.append("هل تقصد إجمالي المنوّمين في مستشفيات المملكة بجميع القطاعات؟" if ar
                            else "Do you mean the total inpatient count across all Saudi hospital sectors?")
         else:
@@ -213,7 +214,7 @@ def _clarify(question: str, turn: QuestionTurn, ar: bool) -> str:
     if "year" in missing:
         prompts.append("ما السنة المطلوبة؟" if ar else "Which year should I use?")
     if year is not None and "year" not in missing:
-        if "target" in missing and (staff or patients):
+        if "target" in missing and scope is not None:
             prompts[0] = (f"{prompts[0][:-1]} لعام {year}؟" if ar
                           else f"{prompts[0][:-1]} in {year}?")
         else:
@@ -277,7 +278,8 @@ def _render(question: str, turn: QuestionTurn, ar: bool) -> str:
     result = turn.result
     a, f, change, comparison = result.actual, result.forecast, result.year_over_year, result.comparison
     if result.status == "needs_clarification":
-        return _clarify(question, turn, ar)
+        year = turn.parsed.checked.year if turn.parsed else None
+        return clarification_prompt(result.missing_fields, year, clarification_scope(question), ar=ar)
     if result.status == "unsupported":
         return "هذا الطلب خارج نطاق التحليل السنوي المتاح." if ar else "This request is outside the supported annual analysis."
     if result.status == "error":

@@ -9,7 +9,7 @@ import unicodedata
 from dataclasses import dataclass
 from http.client import HTTPConnection, HTTPException
 from time import perf_counter
-from typing import NamedTuple, get_args
+from typing import Literal, NamedTuple, get_args
 
 import pandas as pd
 
@@ -136,41 +136,89 @@ def _decode(text: str) -> Fields:
     return fields
 
 
+ScopeHint = Target | Literal["mixed", "unsupported", "unsupported_workforce"] | None
+
+
+def _wording(question: str) -> str:
+    """Standardize a few explicit expressions. Never add a scope or year."""
+    text = unicodedata.normalize("NFC", question)
+    text = "".join(c for c in text if c != "ـ" and not unicodedata.combining(c))
+    # Accept the transposition only in the name of the Ministry of Health.
+    fixed = re.sub(r"\b([وبفل]{0,2})وزرا[ةه](?=\s+الصح[ةه]\b)", r"\1وزارة", text)
+    # A work verb must refer to a person at a workplace. In particular,
+    # "عمل فحص" can describe having a test, not employment at a center.
+    workplace = (
+        r"(?=\s+(?:في|لدى|داخل|عند|[بل](?:ال)?مراكز|[بل]وزار[هة]|عام|سن[ةه])\b|[.؟?]|$)"
+    )
+    fixed = re.sub(
+        r"\b([وف]?كم)\s+(?:واحد|شخصا?)(\s+(?:كان\s+)?(?:يشتغل|يعمل|يداوم|اشتغل|عمل|داوم)\b)"
+        + workplace, r"\1 موظف\2", fixed,
+    )
+    fixed = re.sub(
+        r"\b(عدد|كم)\s+(?:اللي|الذين)(\s+(?:كانوا\s+)?(?:يشتغلون|يعملون|يداومون|اشتغلوا|عملوا)\b)"
+        + workplace, r"\1 العاملين الذين\2", fixed,
+    )
+    fixed = re.sub(
+        r"\b(how many)\s+(?:people|persons|individuals)"
+        r"(?=\s+(?:work(?:ed)?|(?:are|were) (?:working|employed))\s+(?:at|in|for|across|by)\b)",
+        r"\1 employees", fixed, flags=re.IGNORECASE,
+    )
+    return question if fixed == text else fixed
+
+
 def _normalize(question: str) -> str:
-    text = unicodedata.normalize("NFKC", question).casefold()
+    text = unicodedata.normalize("NFKC", _wording(question)).casefold()
     text = "".join(c for c in text if c != "ـ" and not unicodedata.combining(c))
     text = text.translate(str.maketrans("أإآٱة", "ااااه"))
     return " ".join(re.findall(r"[^\W_]+", text))
 
 
-def _scope_matches(text: str, target: Target) -> bool:
-    """Require evidence for each scope. Never promote an absent target."""
-    def mentions(pattern):
-        return re.search(r"\b(?:" + pattern + r")\b", text) is not None
+def _mentions(text: str, pattern: str) -> bool:
+    return re.search(r"\b(?:" + pattern + r")\b", text) is not None
 
-    if mentions(
-        r"private|non moh|(?:not|except|excluding) (?:the )?(?:moh|ministry|primary|phc)|"
-        r"not (?:affiliated|operated|run|managed)|خاصه|الخاصه|الخاص|غير التابعه|"
-        r"باستثناء|ما اقصد|مو تابعه|discharges?|admission rates?|per 100|"
+
+def _scope_hint(text: str) -> ScopeHint:
+    """One vocabulary for validation and follow-up questions."""
+    patients = _mentions(text, r"inpatients?|[وف]?(?:لل|[بل]?(?:ال)?)منوم(?:ين|ون)?")
+    staff = _mentions(
+        text, r"staff(?:ing)?|employees?|personnel|workforce|workers?|"
+        r"[وف]?(?:لل|[بل]?(?:ال)?)(?:موظف(?:ي|ين|ون)?|عامل(?:ي|ين|ون)?|كوادر|قو[ىي] العامله)"
+    )
+    if staff and patients:
+        return "mixed"
+    if _mentions(
+        text, r"private|non moh|(?:not|except|excluding) (?:the )?(?:moh|ministry|primary|phc)|"
+        r"not (?:affiliated|operated|run|managed|part of|under)|"
+        r"[وفب]?(?:ال)?خاصه?|(?:غير|مو|ليست|مش) (?:ال)?تابعه|(?:لا|ما) تتبع|"
+        r"باستثناء|ما اقصد|discharges?|admission rates?|per 100|"
         r"(?:ال)?خروج|معدل (?:ال)?دخول|لكل (?:100|١٠٠)"
     ):
+        return "unsupported_workforce" if staff else "unsupported"
+    if staff:
+        return "total_workforce"
+    if patients:
+        return "total_inpatients"
+    return None
+
+
+def clarification_scope(question: str) -> ScopeHint:
+    """Suggest only a metric that was mentioned. A suggestion is not approval."""
+    return _scope_hint(_normalize(question))
+
+
+def _scope_matches(text: str, target: Target) -> bool:
+    """Require evidence for each scope. Never promote an absent target."""
+    if _scope_hint(text) != target:
         return False
-    # A prefixed Arabic definite article contracts after a lam (e.g. للمنومين).
-    patients = mentions(r"inpatients?|[وف]?(?:لل|[بل]?(?:ال)?)منوم(?:ين|ون)?")
-    staff = mentions(
-        r"staff(?:ing)?|employees?|personnel|workforce|workers?|"
-        r"[وف]?(?:لل|[بل]?(?:ال)?)(?:موظف(?:ي|ين|ون)?|عامل(?:ي|ين|ون)?|كوادر|قوي العامله)"
-    )
+    ministry = _mentions(text, r"moh|ministry of health|[وبفل]{0,2}وزاره الصحه")
     if target == "total_workforce":
-        ministry = mentions(r"moh|ministry of health|[وبفل]{0,2}وزاره الصحه")
-        centers = mentions(
-            r"primary (?:health ?)?care cent(?:er|re)s|phcs|phc cent(?:er|re)s|"
+        centers = _mentions(
+            text, r"primary (?:health ?)?care cent(?:er|re)s|phcs|phc cent(?:er|re)s|"
             r"[وبفل]{0,2}(?:ال)?مراكز الرعايه (?:الصحيه )?الاوليه"
         )
-        return staff and not patients and ministry and centers
-    national = mentions(r"saudi(?: arabia)?|ksa|(?:ال)?مملكه|السعوديه")
-    restricted = mentions(r"moh|ministry of health|[وبفل]{0,2}وزاره الصحه|القطاع الحكومي")
-    return patients and not staff and national and not restricted
+        return ministry and centers
+    national = _mentions(text, r"saudi(?: arabia)?|ksa|(?:ال)?مملكه|السعوديه")
+    return national and not ministry and not _mentions(text, r"القطاع الحكومي")
 
 
 def _check(question: str, fields: Fields) -> Fields:
@@ -235,7 +283,7 @@ def parse_question(question: str) -> ParsedQuestion:
     """Parse one independent question without loading healthcare data."""
     if not isinstance(question, str) or not question.strip():
         raise ValueError("A non-empty question is required.")
-    answer, seconds, tokens = _ask(question)
+    answer, seconds, tokens = _ask(_wording(question))
     raw = _decode(answer)
     return ParsedQuestion(raw, _check(question, raw), seconds, tokens)
 
