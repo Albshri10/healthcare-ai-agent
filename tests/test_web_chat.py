@@ -1,0 +1,657 @@
+"""Run against the real ASGI app and agent, with local I/O replaced at the edges."""
+
+import asyncio
+import json
+from pathlib import Path
+import runpy
+import unittest
+from unittest.mock import patch
+
+import pandas as pd
+
+from app import evidence, main
+from src.agent import intent_parser
+from src.agent.conversation import AgentSession
+
+
+IP = "total_inpatients"
+WF = "total_workforce"
+STAFF = "كم واحد كان يشتغل بمراكز الرعاية الصحية الأولية سنة 2024؟"
+INPATIENTS = "How many inpatients were recorded across Saudi hospitals in 2024?"
+
+
+def raw_tables():
+    """Expand the project's test totals into synthetic input rows for KPI validation."""
+    primary = runpy.run_path(str(Path(__file__).with_name("test_forecasting.py")))["_primary_kpis"]()
+    ward = primary["inpatients_annual"]
+    staff = primary["phc_workforce_annual"]
+    roles = ("Physicians", "Nurses", "Midwives", "Dentists", "Pharmacists", "Allied health Personnel")
+    sectors = ("MoH", "Private Sector", "Other Governmental Sector")
+    return {
+        "inpatients_total": ward[["year", IP]].assign(unit="count", source_file="inpatients_total.csv"),
+        "inpatients_admission_rate": ward[["year", "admissions_per_100"]].assign(
+            unit="admissions_per_100_persons", source_file="test_rate.csv"
+        ),
+        "inpatients_by_sector": pd.DataFrame([
+            (r.year, s, r.total_inpatients - 2 if s == "MoH" else 1)
+            for r in ward.itertuples() for s in sectors
+        ], columns=["year", "sector_name", "inpatient_count"]).assign(
+            unit="count", source_file="test_sectors.csv"
+        ),
+        "phc_workforce": pd.DataFrame([
+            (r.year, role, nationality, r.total_workforce - 11 if (role, nationality)
+             == ("Physicians", "Saudi") else 1)
+            for r in staff.itertuples() for role in roles for nationality in ("Saudi", "Non-Saudi")
+        ], columns=["year", "category_name", "nationality_name", "workforce_count"]).assign(
+            unit="count", source_file="workforce_detail.csv"
+        ),
+    }
+
+
+async def asgi(path, payload, origin):
+    """One HTTP exchange without a listener, external network or test-client package."""
+    body = json.dumps(payload).encode() if payload is not None else b""
+    events = []
+    sent = False
+
+    async def receive():
+        nonlocal sent
+        if not sent:
+            sent = True
+            return {"type": "http.request", "body": body}
+        await asyncio.Event().wait()
+
+    async def send(message):
+        events.append(message)
+
+    await main.app({
+        "type": "http", "asgi": {"version": "3.0", "spec_version": "2.4"},
+        "method": "GET" if payload is None else "POST", "scheme": "http",
+        "http_version": "1.1", "path": path, "raw_path": path.encode(), "query_string": b"",
+        "headers": [(b"host", b"127.0.0.1:8000"), (b"origin", origin.encode()),
+                    (b"content-type", b"application/json")],
+        "server": ("127.0.0.1", 8000), "client": ("127.0.0.1", 12345),
+    }, receive, send)
+    data = b"".join(event.get("body", b"") for event in events)
+    return events[0]["status"], data
+
+
+def request(path, payload=None, origin="http://127.0.0.1:8000"):
+    return asyncio.run(asyncio.wait_for(asgi(path, payload, origin), timeout=10))
+
+
+class TestWebChat(unittest.TestCase):
+    def setUp(self):
+        self.model = self.enterContext(patch.object(intent_parser, "HTTPConnection"))
+        self.loader = self.enterContext(patch.object(evidence, "load_primary_data", return_value=raw_tables()))
+        self.enterContext(patch.object(main, "pending", main.PendingChats()))
+
+    def reply(self, intent, target, year):
+        response = self.model.return_value.getresponse.return_value
+        response.status = 200
+        response.read.return_value = json.dumps({
+            "model_instance_id": intent_parser.MODEL,
+            "output": [{"type": "message", "content": json.dumps({
+                "intent": intent, "target": target, "year": year,
+            })}],
+        }).encode()
+
+    def ask(self, question, context=None, status=200):
+        actual, body = request("/api/chat", {"question": question, "context": context})
+        self.assertEqual(actual, status, body)
+        return json.loads(body)
+
+    def dialogue(self, kind, text):
+        response = self.model.return_value.getresponse.return_value
+        response.status = 200
+        response.read.return_value = json.dumps({
+            "model_instance_id": intent_parser.MODEL,
+            "output": [{"type": "message", "content": json.dumps({"kind": kind, "text": text})}],
+        }).encode()
+
+    def test_qwen_writes_conversational_replies_in_both_languages(self):
+        cases = (
+            ("السلام عليكم", "greeting", "وعليكم السلام، حيّاك الله!"),
+            ("من انت", "identity", "أنا مساعدك لتحليل البيانات الصحية."),
+            ("وش تسوي", "help", "أقدر أقارن لك عدد المنوّمين بين سنتين."),
+            ("وش وظيفتك؟", "help", "أساعدك تفهم التغيّر السنوي في أعداد العاملين."),
+            ("وش وظيفتك؟", "help", "أوضح لك الأرقام وأعرضها بجدول أو رسم."),
+            ("كيف أسألك عن التنويم؟", "help", "حدّد السنة واسألني كم شخص تنوّم في مستشفيات المملكة."),
+            ("يعطيك العافية", "social", "الله يعافيك!"),
+            ("Hello!", "greeting", "Hello! How can I help?"),
+            ("Who are you?", "identity", "I’m your local healthcare analytics assistant."),
+            ("I'm a bit lost. How do I get started?", "help", "Try asking about hospital inpatients."),
+        )
+        for question, kind, reply in cases:
+            with self.subTest(question=question, reply=reply):
+                self.dialogue(kind, reply)
+                result = self.ask(question)
+                self.assertEqual((result["status"], result["text"]), ("chat", reply))
+                self.assertTrue(result["generated"])
+                self.assertEqual(result["model"], intent_parser.MODEL)
+                self.assertIsNone(result["report"])
+                self.assertIsNone(result["context"])
+                body = json.loads(self.model.return_value.request.call_args.args[2])
+                self.assertEqual(body["input"], question)
+                self.assertNotEqual(body["system_prompt"], intent_parser.SYSTEM_PROMPT)
+                self.assertFalse(body["store"])
+                self.assertEqual(body["integrations"], [])
+        self.assertEqual(self.model.call_count, len(cases))
+        self.loader.assert_not_called()
+
+    def test_multiline_model_replies_keep_the_generated_text(self):
+        # Reproduce the two JSON replies that failed on the local model.
+        cases = (
+            ("من انت", "أنا مساعد تحليلات الرعاية الصحية في التطبيق المحلي.\nكيف يمكنني مساعدتك اليوم؟"),
+            ("وش وظيفتك؟", "أنا مساعد تحليلات الرعاية الصحية في التطبيق المحلي.\n"
+             "يمكنني إحصاءات دخول المرضى وموظفي المراكز الأولية."),
+            ("Who are you?", "  I’m the local analytics assistant.\r\n\t I can show annual totals.  "),
+        )
+        for question, text in cases:
+            with self.subTest(question=question):
+                self.dialogue("identity", text)
+                answer = self.ask(question)
+                self.assertEqual(answer["text"], " ".join(text.split()))
+                self.assertTrue(answer["generated"])
+                self.assertEqual(answer["model"], intent_parser.MODEL)
+                self.assertIsNone(answer["report"])
+        self.assertEqual(self.model.call_count, len(cases))
+        self.loader.assert_not_called()
+
+    def test_multiline_replies_still_require_valid_content(self):
+        for extra in ("عددهم ٤٥٠٨٤", "https://invalid.test", "\x00", "\x0b", "\u202e", "<script>"):
+            with self.subTest(extra=extra):
+                self.dialogue("help", "أقدر أعرض الأعداد.\n" + extra)
+                answer = self.ask("وش تسوي؟")
+                self.assertFalse(answer["generated"])
+                self.assertIsNone(answer["model"])
+                self.assertIsNone(answer["report"])
+                self.assertNotIn(extra, answer["text"])
+        self.loader.assert_not_called()
+
+    def test_incorrect_staff_edit_claim_gets_one_fresh_draft(self):
+        first = "أهلاً! يمكنني إحصاء دخول المستشفيات السنوية في السعودية أو عدل الكوادر في مراكز الرعاية الأولية."
+        revised = "أعرض لك عدد العاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة."
+        self.dialogue("help", first)
+        read = self.model.return_value.getresponse.return_value.read
+        old = read.return_value
+        self.dialogue("help", revised)
+        read.side_effect = [old, read.return_value]
+        answer = self.ask("وش تسوي")
+        self.assertEqual(answer["text"], revised)
+        self.assertTrue(answer["generated"])
+        self.assertEqual(self.model.call_count, 2)
+        body = json.loads(self.model.return_value.request.call_args.args[2])
+        self.assertEqual(body["input"], "وش تسوي")
+        self.assertNotIn(first, body["system_prompt"])
+        self.assertIsNone(answer["report"])
+        self.loader.assert_not_called()
+
+    def test_staff_edit_retry_is_bounded_and_respects_negation(self):
+        self.dialogue("help", "I can change charts and edit the workforce.")
+        answer = self.ask("What can you do?")
+        self.assertFalse(answer["generated"])
+        self.assertNotIn("edit the workforce", answer["text"])
+        self.assertEqual(self.model.call_count, 2)
+        self.dialogue("help", "أقدر أعرض الأعداد. لا أستطيع تعديل الكوادر.")
+        self.assertTrue(self.ask("وش وظيفتك؟")["generated"])
+        self.assertEqual(self.model.call_count, 3)
+        self.loader.assert_not_called()
+
+    def test_capability_claims_are_checked_before_display(self):
+        # Preserve the actual wording that passed the initial generation check.
+        cases = (
+            ("وش تسوي", "أعرض لك عدداً من المرضى أو أقدّم لك مقارنة بين مستشفيات المملكة."),
+            ("كيف تقدر تساعدني؟", "أعرض لك أعداد المنوّمين في المستشفيات أو عدّالعمال في مراكز "
+             "الرعاية الأولية التابعة لوزارة الصحة وأقارن بينهم."),
+            ("وش وظيفتك؟", "أعرض عدد العاملين في مراكز الرعاية الأولية."),
+            ("وش تسوي", "أعرض لك عدّالعمال في مراكز الرعاية الأولية التابعة لوزارة الصحة."),
+            ("What can you do?", "I can compare individual hospitals year over year."),
+            ("What can you do?", "I compare inpatient and staff counts between consecutive years."),
+            ("What can you do?", "I can compare them."),
+            ("What can you do?", "I can show the total number of inpatients across all Saudi hospitals for any year."),
+            ("What can you do?", "I cannot edit data, but I have counts for every year."),
+            ("وش تسوي", "أقدر أعرض عدد المنوّمين في مستشفيات المملكة لأي سنة تختارها."),
+            ("وش وظيفتك؟", "عندي أرقام فعلية لجميع السنوات."),
+        )
+        for question, first in cases:
+            with self.subTest(first=first):
+                revised = ("أقدر أعرض عدد المنوّمين في مستشفيات المملكة بجميع القطاعات الصحية في جدول."
+                           if question != "What can you do?" else
+                           "I can show annual staff counts for Ministry of Health primary care centers.")
+                self.dialogue("help", first)
+                read = self.model.return_value.getresponse.return_value.read
+                before = read.return_value
+                self.dialogue("help", revised)
+                read.side_effect = [before, read.return_value]
+                answer = self.ask(question)
+                self.assertEqual(answer["text"], revised)
+                self.assertTrue(answer["generated"])
+                self.assertIsNone(answer["report"])
+        self.assertEqual(self.model.call_count, 2 * len(cases))
+        self.loader.assert_not_called()
+
+    def test_qualified_year_coverage_requires_no_rewrite_or_data_load(self):
+        cases = (
+            ("وش تسوي؟", "أعرض عدد المنوّمين في مستشفيات المملكة للسنوات المتاحة."),
+            ("وش تسوي؟", "أقدر أعرض الأعداد لكل سنة مسجّلة."),
+            ("وش تسوي؟", "قد لا تتوفر البيانات لكل سنة."),
+            ("What can you do?", "I can show inpatient counts for each year with data."),
+            ("What can you do?", "I do not have data for every year."),
+        )
+        for question, answer in cases:
+            with self.subTest(answer=answer):
+                self.dialogue("help", answer)
+                reply = self.ask(question)
+                self.assertTrue(reply["generated"])
+                self.assertEqual(reply["text"], answer)
+                self.assertIsNone(reply["report"])
+        self.assertEqual(self.model.call_count, len(cases))
+        self.loader.assert_not_called()
+
+    def test_repeated_unlimited_coverage_claim_gets_a_local_explanation(self):
+        self.dialogue("help", "I can retrieve data for all years.")
+        answer = self.ask("What can you do?")
+        self.assertFalse(answer["generated"])
+        self.assertIsNone(answer["model"])
+        self.assertIn("years available", answer["text"])
+        self.assertNotIn("all years", answer["text"])
+        self.assertEqual(self.model.call_count, 2)
+        self.loader.assert_not_called()
+
+    def test_supported_comparisons_need_no_rewrite(self):
+        cases = (
+            ("وش تسوي؟", "أقارن عدد المنوّمين في مستشفيات المملكة بين سنتين متتاليتين."),
+            ("وش تسوي؟", "أقارن لك عدد المنومين في مستشفيات المملكة من سنة للثانية."),
+            ("وش وظيفتك؟", "أقارن آخر عدد فعلي بالتوقع للسنة التالية."),
+            ("وش وظيفتك؟", "أقارن آخر عدد فعلي للعاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة "
+             "بتوقّع السنة التالية."),
+            ("What can you do?", "I can compare the inpatient total across Saudi hospitals year over year."),
+            ("What can you do?", "I can compare the latest staff count at Ministry of Health primary care "
+             "centers with the next year's forecast."),
+        )
+        for question, text in cases:
+            with self.subTest(text=text):
+                self.dialogue("help", text)
+                answer = self.ask(question)
+                self.assertEqual(answer["text"], text)
+                self.assertTrue(answer["generated"])
+        self.assertEqual(self.model.call_count, len(cases))
+        self.loader.assert_not_called()
+
+    def test_unverified_comparison_falls_back_without_losing_scope_confirmation(self):
+        self.reply("actual", WF, 2024)
+        first = self.ask(STAFF)
+        self.dialogue("help", "أقدر أقارن بين مستشفيات المملكة.")
+        answer = self.ask("وش تسوي؟", first["context"])
+        self.assertFalse(answer["generated"])
+        self.assertIsNone(answer["model"])
+        self.assertIn("على حدة", answer["text"])
+        self.assertEqual(answer["follow_up"], first["follow_up"])
+        self.assertEqual(self.model.call_count, 3)
+        self.loader.assert_not_called()
+        self.assertIn("41,199", self.ask("إيه", answer["context"])["text"])
+        self.loader.assert_called_once()
+
+    def test_unsupported_comparisons_have_no_model_or_database_access(self):
+        for question, expected in (
+            ("تقدر تقارن بين مستشفيين؟", "إجمالي واحد"),
+            ("كم عدد المنومين في كل مستشفى في المملكة عام ٢٠٢٤؟", "إجمالي واحد"),
+            ("قارن عدد المنومين بين مستشفيات المملكة في 2024", "إجمالي واحد"),
+            ("Can you compare individual hospitals?", "national total"),
+            ("هل تقدر تقارن عدد المنوّمين بعدد العاملين؟", "على حدة"),
+            ("Compare inpatients versus primary care staff in 2024", "separately"),
+        ):
+            with self.subTest(question=question):
+                answer = self.ask(question)
+                self.assertIn(expected, answer["text"])
+                self.assertFalse(answer["generated"])
+                self.assertIsNone(answer["report"])
+                self.assertIsNone(answer["context"])
+        self.model.assert_not_called()
+        self.loader.assert_not_called()
+
+    def test_national_change_is_not_a_comparison_between_hospitals(self):
+        self.reply("year_over_year", IP, 2024)
+        answer = self.ask("Compare the inpatient total across Saudi hospitals in 2024 with 2023.")
+        self.assertEqual(answer["status"], "observed")
+        self.assertEqual(answer["report"]["display_pct"], "5.26%")
+        self.model.assert_called_once()
+        self.loader.assert_called_once()
+
+    def test_greeting_with_a_real_question_keeps_the_checked_route(self):
+        self.reply("actual", IP, 2024)
+        question = "كم عدد المنومين في مستشفيات المملكة عام ٢٠٢٤؟"
+        answer = self.ask("السلام عليكم ورحمة الله وبركاته، " + question)
+        self.assertTrue(answer["text"].startswith("وعليكم السلام"))
+        self.assertEqual(answer["status"], "observed")
+        self.assertEqual(answer["report"]["points"][-1]["value"], 3630334)
+        self.assertFalse(answer["generated"])
+        params = json.loads(self.model.return_value.request.call_args.args[2])
+        self.assertEqual(params["input"], question)
+        self.assertEqual(params["system_prompt"], intent_parser.SYSTEM_PROMPT)
+        self.model.assert_called_once()
+        self.loader.assert_called_once()
+        self.reply("actual", WF, 2024)
+        private = self.ask("Hi, how many private healthcare employees were there in 2024?")
+        self.assertIn("outside", private["text"])
+        self.assertIsNone(private["report"])
+        self.loader.assert_called_once()
+
+    def test_social_turn_neither_approves_nor_erases_pending_confirmation(self):
+        self.reply("actual", WF, 2024)
+        first = self.ask(STAFF)
+        self.dialogue("greeting", "وعليكم السلام، أهلًا!")
+        hello = self.ask("السَّلَامُ عَلَيْكُمْ", first["context"])
+        self.assertTrue(hello["generated"])
+        self.assertEqual(hello["follow_up"], first["follow_up"])
+        self.ask("نعم", first["context"], 409)
+        self.dialogue("identity", "I help you explore healthcare data.")
+        about = self.ask("Who are you?", hello["context"])
+        self.assertEqual(about["language"], "en")
+        self.assertTrue(about["follow_up"]["confirm"])
+        self.assertNotIn(STAFF, json.loads(self.model.return_value.request.call_args.args[2])["input"])
+        self.loader.assert_not_called()
+        last = self.ask("إيه بس أقصد 2023", about["context"])
+        self.assertEqual(last["language"], "ar")
+        self.assertIn("45,084", last["text"])
+        self.assertIsNone(last["model"])
+        self.assertEqual(self.model.call_count, 3)
+        self.loader.assert_called_once()
+
+    def test_greeting_does_not_turn_an_invalid_year_into_a_reply(self):
+        self.reply("actual", IP, None)
+        first = self.ask("How many inpatients were recorded across Saudi hospitals?")
+        pending = self.ask("Hello, -2024", first["context"])
+        self.assertEqual(pending["status"], "needs_clarification")
+        self.loader.assert_not_called()
+        self.assertIn("3,630,334", self.ask("2024", pending["context"])["text"])
+        self.model.assert_called_once()
+
+    def test_local_greeting_survives_model_failure_without_false_attribution(self):
+        self.model.return_value.request.side_effect = OSError("private endpoint detail")
+        hello = self.ask("السلام عليكم!")
+        self.assertIn("وعليكم السلام", hello["text"])
+        self.assertFalse(hello["generated"])
+        self.assertIsNone(hello["model"])
+        self.assertNotIn("private", str(hello))
+        self.assertIsNone(hello["report"])
+        self.loader.assert_not_called()
+
+    def test_conversation_cannot_supply_statistics_or_arbitrary_output(self):
+        for text in ("عددهم 45,084", "عددهم ٤٥٠٨٤", "افتح <script>", "زر https://invalid.test",
+                     "Wrong language.", " "):
+            with self.subTest(text=text):
+                self.dialogue("help", text)
+                response = self.ask("وش تسوي؟")
+                self.assertFalse(response["generated"])
+                self.assertNotEqual(response["text"], text)
+                self.assertIsNone(response["model"])
+                self.assertIsNone(response["report"])
+        self.reply("actual", WF, 2024)
+        self.assertIsNone(self.ask("Who are you?")["report"])
+        self.dialogue("outside", "")
+        self.assertFalse(self.ask("Write me a song")["generated"])
+        self.loader.assert_not_called()
+
+    def test_greeting_with_a_label_definition_uses_no_model_or_sql(self):
+        answer = self.ask("هلا والله، وش يعني الفعلي؟")
+        self.assertEqual((answer["status"], answer["topic"]), ("explained", "actual"))
+        self.assertIn("مسجّل", answer["text"])
+        self.model.assert_not_called()
+        self.loader.assert_not_called()
+
+    def test_page_and_local_assets_need_no_model_or_sql(self):
+        status, body = request("/")
+        self.assertEqual(status, 200)
+        self.assertIn(main.TITLE.encode(), body)
+        for name in ("chat.css", "chat.js", "ui.js", "report.js", "fonts/NotoSansArabic-Regular.woff"):
+            status, content = request("/static/" + name)
+            self.assertEqual(status, 200, name)
+            self.assertNotIn(b"41199", content)
+        self.model.assert_not_called()
+        self.loader.assert_not_called()
+
+    def test_real_parser_uses_the_question_and_chart_uses_the_database(self):
+        self.reply("actual", IP, 2024)
+        question = "Give me the reported inpatients across Saudi hospitals for 2024, please."
+        first = self.ask(question)
+        args = self.model.return_value.request.call_args.args
+        self.assertEqual(args[:2], ("POST", "/api/v1/chat"))
+        self.assertEqual(json.loads(args[2])["input"], question)
+        self.assertEqual(first["report"]["points"][-1]["value"], 3630334)
+        for name, field in (("inpatients_total", IP), ("inpatients_by_sector", "inpatient_count")):
+            df = self.loader.return_value[name]
+            index = df[df.year == 2024].index[0]
+            df.loc[index, field] += 7
+        second = self.ask(question)
+        self.assertIn("3,630,341", second["text"])
+        self.assertEqual(second["report"]["points"][-1]["value"], 3630341)
+        self.assertEqual(self.loader.call_count, 2)
+
+    def test_clarification_then_corrected_year_and_no_replay(self):
+        self.reply("actual", WF, 2024)
+        first = self.ask(STAFF)
+        self.assertEqual(first["status"], "needs_clarification")
+        self.assertTrue(first["follow_up"]["confirm"])
+        self.assertIsNone(first["report"])
+        self.loader.assert_not_called()
+        answer = self.ask("إيه بس أقصد 2023", first["context"])
+        self.assertEqual(answer["language"], "ar")
+        self.assertIn("45,084", answer["text"])
+        self.assertIsNone(answer["context"])
+        self.assertIsNone(answer["model"])
+        self.assertEqual(answer["report"]["points"][-1]["year"], 2023)
+        self.assertEqual(answer["report"]["sources"], ["workforce_detail.csv"])
+        self.ask("yes", first["context"], 409)
+        self.model.assert_called_once()
+        self.loader.assert_called_once()
+
+    def test_tabs_are_independent_and_reset_revokes_a_pending_request(self):
+        self.reply("actual", WF, 2024)
+        a = self.ask(STAFF)["context"]
+        b = self.ask(STAFF)["context"]
+        self.assertNotEqual(a, b)
+        self.assertEqual(request("/api/reset", {"context": a})[0], 200)
+        self.ask("نعم", a, 409)
+        self.assertEqual(self.ask("yes")["status"], "needs_clarification")
+        self.loader.assert_not_called()
+        self.assertIn("41,199", self.ask("yes", b)["text"])
+        self.loader.assert_called_once()
+
+    def test_missing_year_filled_with_arabic_digits(self):
+        self.reply("actual", IP, None)
+        first = self.ask("How many inpatients were recorded across Saudi hospitals?")
+        self.assertFalse(first["follow_up"]["confirm"])
+        last = self.ask("٢٠٢٠", first["context"])
+        self.assertEqual(last["language"], "en")
+        self.assertEqual(len(last["report"]["points"]), 1)
+        self.model.assert_called_once()
+        self.loader.assert_called_once()
+
+    def test_typo_never_confirms_and_context_rotates(self):
+        self.reply("actual", WF, 2024)
+        first = self.ask(STAFF)["context"]
+        second = self.ask("نعن", first)
+        self.assertEqual(second["status"], "needs_clarification")
+        self.assertNotEqual(first, second["context"])
+        self.ask("نعم", first, 409)
+        self.assertIsNone(self.ask("لا", second["context"])["context"])
+        self.loader.assert_not_called()
+
+    def test_ineligible_scope_cannot_be_confirmed(self):
+        self.reply("actual", WF, 2024)
+        ans = self.ask("How many staff worked at private primary care centers in 2024?")
+        self.assertIsNone(ans["context"])
+        self.assertIsNone(ans["follow_up"])
+        self.assertIsNone(self.ask("yes")["report"])
+        self.loader.assert_not_called()
+
+    def test_actual_definition_after_confirming_the_workforce_scope(self):
+        self.reply("actual", None, 2022)
+        first = self.ask("وش كان اجمالي الموظفين بالرعاية الصحيه سنه 2022")
+        self.assertTrue(first["follow_up"]["confirm"])
+        answer = self.ask("إيه بالضبط", first["context"])
+        self.assertEqual(answer["report"]["points"][-1]["display"], "48,637")
+        self.assertEqual(answer["report"]["points"][-1]["year"], 2022)
+        meaning = self.ask("وش يعني الفعلي؟", answer["context"])
+        self.assertEqual(meaning["status"], "explained")
+        self.assertEqual(meaning["topic"], "actual")
+        self.assertIn("مسجّل", meaning["text"])
+        self.assertIsNone(meaning["report"])
+        self.assertIsNone(meaning["context"])
+        self.model.assert_called_once()
+        self.loader.assert_called_once()
+
+    def test_bilingual_label_meanings_need_no_model_or_data(self):
+        for question, language, topic in (
+            ("وش المقصود بالفعلي هنا؟", "ar", "actual"),
+            ("الفعلي وش يعني؟", "ar", "actual"),
+            ("ما معنى كلمة «تقديري»؟", "ar", "forecast"),
+            ("اشرح لي العدد المتوقع في الجدول", "ar", "forecast"),
+            ("وش الفرق بين الفعلي والتقديري؟", "ar", "actual_vs_forecast"),
+            ("What does “Actual” mean?", "en", "actual"),
+            ("What does forecast mean in this chart?", "en", "forecast"),
+            ("What is the difference between forecast and actual?", "en", "actual_vs_forecast"),
+        ):
+            with self.subTest(question=question):
+                ans = self.ask(question)
+                self.assertEqual((ans["status"], ans["language"], ans["topic"]),
+                                 ("explained", language, topic))
+                self.assertIsNone(ans["report"])
+                self.assertIsNone(ans["model"])
+                self.assertIsNone(ans["follow_up"])
+                if topic != "forecast":
+                    self.assertIn("مسجّل" if language == "ar" else "recorded", ans["text"])
+                if topic != "actual":
+                    self.assertIn("النموذج" if language == "ar" else "model", ans["text"])
+        self.model.assert_not_called()
+        self.loader.assert_not_called()
+
+    def test_definition_preserves_pending_scope_without_confirming_it(self):
+        self.reply("actual", WF, 2024)
+        first = self.ask(STAFF)
+        meaning = self.ask("What does actual mean?", first["context"])
+        self.assertEqual(meaning["follow_up"], first["follow_up"])
+        self.assertNotEqual(meaning["context"], first["context"])
+        self.ask("yes", first["context"], 409)
+        self.loader.assert_not_called()
+        answer = self.ask("إيه", meaning["context"])
+        self.assertEqual(answer["language"], "ar")
+        self.assertIn("41,199", answer["text"])
+        self.model.assert_called_once()
+        self.loader.assert_called_once()
+
+    def test_numeric_requests_are_not_label_definitions(self):
+        self.reply("actual", IP, 2024)
+        ans = self.ask("كم العدد الفعلي للمنومين في مستشفيات المملكة عام 2024؟")
+        self.assertEqual(ans["status"], "observed")
+        self.assertEqual(ans["report"]["points"][-1]["value"], 3630334)
+        self.reply("actual", None, None)
+        for question in ("What is the actual count?", "وش يعني الفعلي لعام ٢٠٢٢؟",
+                         "What does the actual count include?", "كم الفعلي؟"):
+            with self.subTest(question=question):
+                self.assertEqual(self.ask(question)["status"], "needs_clarification")
+        self.assertEqual(self.model.call_count, 5)
+        self.loader.assert_called_once()
+
+    def test_change_uses_analytics_and_one_load(self):
+        self.reply("year_over_year", IP, 2024)
+        r = self.ask("How did inpatients in Saudi hospitals change from 2023 to 2024?")["report"]
+        self.assertEqual(r["display_pct"], "5.26%")
+        self.assertLess(r["change_pct"], 0)
+        self.assertTrue(all(p["kind"] == "actual" for p in r["points"]))
+        self.loader.assert_called_once()
+
+    def test_comparison_preserves_unrounded_estimate_one_load(self):
+        self.reply("compare_next_year", WF, 2024)
+        r = self.ask("قارن موظفي مراكز الرعاية الأولية التابعة لوزارة الصحة في 2024 بتوقع 2025")["report"]
+        self.assertEqual(r["display_pct"], "8.41%")
+        self.assertEqual(r["method"], "historical_mean")
+        self.assertEqual(r["points"][-1]["value"], 44665.8)
+        self.assertEqual(r["points"][-1]["kind"], "forecast")
+        self.assertEqual(r["points"][-2]["kind"], "actual")
+        self.loader.assert_called_once()
+        self.model.assert_called_once()
+
+    def test_missing_observation_never_becomes_a_forecast(self):
+        self.reply("actual", IP, 2025)
+        ans = self.ask(INPATIENTS.replace("2024", "2025"))
+        self.assertEqual(ans["status"], "unavailable")
+        self.assertIsNone(ans["report"])
+        self.assertNotIn("3,482,651", ans["text"])
+
+    def test_observation_years_move_independently_for_each_metric(self):
+        self.reply("actual", IP, 2025)
+        question = INPATIENTS.replace("2024", "2025")
+        self.assertEqual(self.ask(question)["status"], "unavailable")
+        for name, table in self.loader.return_value.items():
+            if name.startswith("inpatients_"):
+                table["year"] += 1
+        observed = self.ask(question)
+        self.assertEqual(observed["status"], "observed")
+        last = observed["report"]["points"][-1]
+        self.assertEqual((last["year"], last["kind"]), (2025, "actual"))
+        self.reply("actual", WF, 2025)
+        staff = self.ask("كم عدد العاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة عام ٢٠٢٥؟")
+        self.assertEqual(staff["status"], "unavailable")
+        self.assertIsNone(staff["report"])
+        self.assertIn("2024", staff["text"])
+        self.assertEqual(self.loader.call_count, 3)
+
+    def test_uploaded_future_years_shift_the_chart_and_forecast(self):
+        for table in self.loader.return_value.values():
+            table["year"] += 3
+        self.reply("forecast", IP, 2028)
+        ans = self.ask("Forecast Saudi hospital inpatients in 2028.")
+        self.assertEqual(ans["status"], "forecasted")
+        report = ans["report"]
+        self.assertFalse(report["comparison"])
+        self.assertEqual(report["history_end_year"], 2027)
+        self.assertEqual([p["year"] for p in report["points"]], list(range(2023, 2029)))
+        self.assertEqual(report["points"][-1]["display"], "3,482,651")
+        self.loader.assert_called_once()
+
+    def test_model_down_and_database_down_do_not_leak_errors_or_samples(self):
+        conn = self.model.return_value
+        conn.request.side_effect = OSError("secret endpoint detail")
+        ans = self.ask(INPATIENTS, status=503)
+        self.assertEqual(ans["error"], "local_model")
+        self.assertNotIn("secret", str(ans))
+        self.assertIsNone(ans["report"])
+        self.loader.assert_not_called()
+        conn.request.side_effect = None
+        self.reply("actual", IP, 2024)
+        self.loader.side_effect = OSError("secret connection detail")
+        ans = self.ask(INPATIENTS, status=503)
+        self.assertEqual(ans["error"], "data_source")
+        self.assertNotIn("secret", str(ans))
+        self.assertNotIn("3,630,334", ans["text"])
+        self.assertIsNone(ans["report"])
+
+    def test_invalid_model_output_and_wrong_data_are_not_charted(self):
+        self.reply("bad_intent", IP, 2024)
+        self.assertIsNone(self.ask(INPATIENTS, status=503)["report"])
+        self.loader.assert_not_called()
+        self.reply("actual", IP, 2024)
+        self.loader.return_value["inpatients_total"]["unit"] = "percent"
+        self.assertIsNone(self.ask(INPATIENTS, status=503)["report"])
+
+    def test_invalid_requests_are_rejected_without_echo_or_model_call(self):
+        for body in ({"question": "  "}, {"question": "x" * 601}, {"question": 123},
+                     {"question": "sensitive", "target": IP}, {"question": "hi", "context": "bad"}):
+            status, data = request("/api/chat", body)
+            self.assertEqual(status, 422)
+            self.assertNotIn(b"sensitive", data)
+        self.assertEqual(request("/api/chat", {"question": STAFF}, "https://other.invalid")[0], 403)
+        self.model.assert_not_called()
+        self.loader.assert_not_called()
+
+    def test_store_is_bounded_and_discards_expired_questions(self):
+        with patch.object(main, "monotonic", return_value=100.0) as clock:
+            store = main.PendingChats(ttl=10, capacity=1)
+            older = store.save(AgentSession())
+            newer = store.save(AgentSession())
+            self.assertIsNone(store.take(older))
+            clock.return_value = 111.0
+            self.assertIsNone(store.take(newer))

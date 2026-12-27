@@ -19,7 +19,8 @@ Intent = Literal["actual", "year_over_year", "forecast", "compare_next_year"]
 Action = Literal[
     "get_actual", "get_year_over_year", "get_forecast", "compare_actual_to_forecast"
 ]
-Outcome = Literal[Status, "compared", "needs_clarification", "unsupported"]
+LabelTopic = Literal["actual", "forecast", "actual_vs_forecast"]
+Outcome = Literal[Status, "compared", "needs_clarification", "unsupported", "explained", "chat"]
 _MAX_CALLS = 3
 
 _FIRST_ACTION: dict[Intent, Action] = {
@@ -53,6 +54,7 @@ class AgentResult:
     forecast: AnnualResult | None = None
     year_over_year: analytics_tool.YearOverYear | None = None
     comparison: forecasting_tool.ForecastComparison | None = None
+    topic: LabelTopic | None = None
 
 
 def _load_data() -> dict[str, pd.DataFrame]:

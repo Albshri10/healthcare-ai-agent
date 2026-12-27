@@ -15,7 +15,7 @@ import pandas as pd
 
 from src.agent import decision_loop
 from src.agent.contracts import Target
-from src.agent.decision_loop import AgentResult, Intent
+from src.agent.decision_loop import AgentResult, Intent, LabelTopic
 
 
 MODEL = "qwen/qwen3.5-9b"
@@ -119,12 +119,19 @@ def _unique_keys(pairs):
     return obj
 
 
-def _decode(text: str) -> Fields:
+def _json_object(text: str) -> dict:
     try:
         obj = json.loads(text, object_pairs_hook=_unique_keys)
     except (ValueError, RecursionError) as exc:
         raise InvalidResponse("Invalid JSON.") from exc
-    if type(obj) is not dict or set(obj) != set(Fields._fields):
+    if type(obj) is not dict:
+        raise InvalidResponse("Expected an object.")
+    return obj
+
+
+def _decode(text: str) -> Fields:
+    obj = _json_object(text)
+    if set(obj) != set(Fields._fields):
         raise InvalidResponse("Unexpected fields.")
     fields = Fields(**obj)
     if fields.intent is not None and fields.intent not in get_args(Intent):
@@ -171,6 +178,41 @@ def _normalize(question: str) -> str:
     text = "".join(c for c in text if c != "ـ" and not unicodedata.combining(c))
     text = text.translate(str.maketrans("أإآٱة", "ااااه"))
     return " ".join(re.findall(r"[^\W_]+", text))
+
+
+_NUMBER_WORD = r"(?:(?:ال)?(?:عدد|قيمه|رقم) )?(?:ال)?"
+_ACTUAL_LABEL = rf"(?:{_NUMBER_WORD}فعليه?|actual|observed)"
+_FORECAST_LABEL = rf"(?:{_NUMBER_WORD}(?:تقدير(?:ي|يه)?|توقع|متوقعه?|تنبؤ)|forecast|estimated|estimate)"
+_LABEL = rf"(?:{_ACTUAL_LABEL}|{_FORECAST_LABEL})"
+
+
+def _label_topic(text: str) -> LabelTopic | None:
+    """Match complete requests for label meanings, never a request for a count."""
+    if not text or any(c.isdigit() for c in text):
+        return None
+    text = re.sub(r" (?:هنا|في الجدول|بالجدول|في الرسم|here|in (?:the|this) (?:table|chart))$", "", text)
+    english = rf"(?:the )?(?:word |label )?({_LABEL})(?: count| value)?"
+    for pattern in (
+        rf"(?:(?:وش|ايش|شنو|ما) (?:يعني |معن[ىي] |معناته |المقصود ب ?|تقصد ب ?|تعني )"
+        rf"|اشرح (?:لي )?|عرف (?:لي )?)(?:كلمه |مصطلح )?({_LABEL})",
+        rf"({_LABEL}) (?:وش|ايش|شنو) (?:يعني|معناه)",
+        rf"what does {english} mean",
+        rf"(?:what do you mean by|define|explain|what is the meaning of) {english}",
+        rf"what (?:is|s) (?:a |an )?({_LABEL})",
+    ):
+        term = re.fullmatch(pattern, text)
+        if term:
+            return "actual" if re.fullmatch(_ACTUAL_LABEL, term[1]) else "forecast"
+    pair = re.fullmatch(
+        rf"(?:(?:(?:وش|ايش|ما|شنو) (?:هو )?)?الفرق بين |اشرح (?:لي )?(?:الفرق بين )?|"
+        rf"(?:what (?:is|s) )?(?:the )?difference between )"
+        rf"({_LABEL}) (?:و ?|and )({_LABEL})", text,
+    )
+    if pair:
+        first, second = pair.groups()
+        if bool(re.fullmatch(_ACTUAL_LABEL, first)) != bool(re.fullmatch(_ACTUAL_LABEL, second)):
+            return "actual_vs_forecast"
+    return None
 
 
 def _mentions(text: str, pattern: str) -> bool:
@@ -238,13 +280,17 @@ def _check(question: str, fields: Fields) -> Fields:
     return fields
 
 
-def _ask(question: str) -> tuple[str, float, int | None]:
+def _ask(
+    question: str, *, system_prompt: str = SYSTEM_PROMPT, temperature: float = 0,
+    max_tokens: int = 128, timeout: int = 60,
+) -> tuple[str, float, int | None]:
+    """Send one local request. Each caller validates its own response schema."""
     payload = {
-        "model": MODEL, "system_prompt": SYSTEM_PROMPT, "input": question,
-        "reasoning": "off", "temperature": 0, "max_output_tokens": 128,
+        "model": MODEL, "system_prompt": system_prompt, "input": question,
+        "reasoning": "off", "temperature": temperature, "max_output_tokens": max_tokens,
         "store": False, "integrations": [], "stream": False,
     }
-    conn = HTTPConnection("127.0.0.1", 1234, timeout=60)
+    conn = HTTPConnection("127.0.0.1", 1234, timeout=timeout)
     start = perf_counter()
     try:
         conn.request("POST", "/api/v1/chat", json.dumps(payload),
@@ -294,6 +340,9 @@ def run_question(
     """Use only checked fields. The loop handles missing fields before data access."""
     if not isinstance(question, str) or not question.strip():
         return QuestionTurn(None, decision_loop.run_agent(primary_kpis=primary_kpis))
+    topic = _label_topic(_normalize(question))
+    if topic:
+        return QuestionTurn(None, AgentResult(status="explained", topic=topic))
     try:
         parsed = parse_question(question)
     except ModelUnavailable:

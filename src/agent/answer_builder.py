@@ -26,6 +26,7 @@ class Answer:
     text: str
     language: Language
     turn: QuestionTurn
+    generated: bool = False
 
 
 def _language(question: str, language: Language | None) -> Language:
@@ -277,6 +278,16 @@ def _unavailable(turn: QuestionTurn, ar: bool) -> str:
 def _render(question: str, turn: QuestionTurn, ar: bool) -> str:
     result = turn.result
     a, f, change, comparison = result.actual, result.forecast, result.year_over_year, result.comparison
+    if result.status == "explained":
+        actual = ("«فعلي» يعني أن العدد مسجّل في بيانات السنة نفسها." if ar else
+                  "An actual count is the number recorded in the data for that year.")
+        forecast = ("«تقديري» يعني أن النموذج توقّع العدد باستخدام بيانات السنوات السابقة." if ar else
+                    "A forecast is the model’s estimate based on earlier years of data.")
+        if result.topic == "actual":
+            return actual
+        if result.topic == "forecast":
+            return forecast
+        return f"{actual} {forecast}"
     if result.status == "needs_clarification":
         year = turn.parsed.checked.year if turn.parsed else None
         return clarification_prompt(result.missing_fields, year, clarification_scope(question), ar=ar)

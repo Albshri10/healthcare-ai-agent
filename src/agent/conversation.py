@@ -1,12 +1,12 @@
 """Short replies to one pending annual question. Create one session per chat."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
 
 import pandas as pd
 
 from src.agent import answer_builder as builder
-from src.agent import decision_loop
+from src.agent import decision_loop, dialogue
 from src.agent.contracts import Target
 from src.agent.intent_parser import Fields, QuestionTurn
 
@@ -101,8 +101,9 @@ def _restart(language: builder.Language) -> builder.Answer:
 class AgentSession:
     """Hold checked fields only while awaiting a scope confirmation or year.
 
-    A new question supersedes the pending request. No question text, model
-    output, KPI tables or previous answers are stored across calls.
+    A new analytical question supersedes the pending request. A definition,
+    greeting or help request preserves it. No question text, model output,
+    KPI tables or previous answers are stored across calls.
     """
 
     def __init__(self) -> None:
@@ -115,6 +116,14 @@ class AgentSession:
             primary_kpis: dict[str, pd.DataFrame] | None = None) -> builder.Answer:
         if not isinstance(question, str):
             raise TypeError("Expected a question string.")
+        welcome, body = dialogue.opening(question)
+        answer = self._respond(body or question, primary_kpis=primary_kpis)
+        if welcome and body:
+            return replace(answer, text=f"{welcome} {answer.text}")
+        return answer
+
+    def _respond(self, question: str, *,
+                 primary_kpis: dict[str, pd.DataFrame] | None) -> builder.Answer:
         token = question.strip().casefold().rstrip(".!؟?،,").strip()
         pending = self._pending
         self.reset()
@@ -123,8 +132,16 @@ class AgentSession:
         reply = _follow_up(token, pending)
         # Never append free text or a changed subject to a previous request.
         if reply is None:
+            language = builder._language(question, None)
+            chat = dialogue.respond(question, ar=language == "ar")
+            if chat is not None:
+                if chat.keep_pending:
+                    self._pending = pending
+                turn = QuestionTurn(None, decision_loop.AgentResult(status="chat"))
+                return builder.Answer(chat.text, language, turn, generated=chat.generated)
             answer = builder.answer_question(question, primary_kpis=primary_kpis)
-            self._pending = _pending(question, answer)
+            # A request for a label definition neither confirms nor replaces a pending question.
+            self._pending = pending if answer.turn.result.status == "explained" else _pending(question, answer)
             return answer
         if pending is None:
             return _restart(builder._language(question, None))
