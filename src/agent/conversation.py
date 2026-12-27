@@ -13,9 +13,13 @@ from src.agent.intent_parser import Fields, QuestionTurn
 
 _YES = frozenset({"yes", "yeah", "نعم", "اي", "إي", "ايه", "إيه", "صحيح"})
 _NO = frozenset({"no", "cancel", "لا", "إلغاء", "الغاء"})
-_SHORT_REPLIES = _YES | _NO
 # Re-ask on these slips. A spelling correction must never confirm a scope.
 _UNCLEAR_REPLIES = frozenset({"نعن", "نعمم", "لاا", "yse", "yess", "noo"})
+_YEAR_EDIT = re.compile(
+    r"(?:(?:بس |لكن )?[أا]قصد (?:(?:عام|سن[ةه]) )?"
+    r"|(?:but )?i (?:mean|meant) (?:the year )?)"
+    r"(?P<number>[+\-\d./ ]+)"
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,6 +27,49 @@ class _Pending:
     fields: Fields
     proposed: Target | None
     language: builder.Language
+
+
+@dataclass(frozen=True, slots=True)
+class _FollowUp:
+    confirm: bool = False
+    year: int | None = None
+
+
+def _year(text: str) -> int | None:
+    if not re.fullmatch(r"\d{4}", text):
+        return None
+    year = int(text)
+    return year if year >= 1000 else None
+
+
+def _follow_up(token: str, pending: _Pending | None) -> _FollowUp | None:
+    """Return None for a new question and an empty follow-up to ask again."""
+    if not token or (pending is not None and token in _UNCLEAR_REPLIES):
+        return _FollowUp()
+    if re.fullmatch(r"[+\-\d.,/،\s]+", token):
+        # A bare number only fills a missing year. Replacements must be explicit.
+        if pending is not None and pending.fields.year is None:
+            return _FollowUp(year=_year(token))
+        return _FollowUp()
+
+    text = " ".join(token.replace("،", " ").replace(",", " ").split())
+    first, _, rest = text.partition(" ")
+    confirm = first in _YES
+    if confirm:
+        emphasis, _, tail = rest.partition(" ")
+        if emphasis in ("بالضبط", "exactly"):
+            rest = tail
+        if not rest:
+            return _FollowUp(confirm=True)
+
+    # Match the whole reply. Additional words can introduce a different scope.
+    edit = _YEAR_EDIT.fullmatch(rest if confirm else text)
+    if edit is None:
+        return None
+    year = _year(edit["number"])
+    if year is None:
+        return _FollowUp()  # An invalid correction cannot approve the old year.
+    return _FollowUp(confirm=confirm, year=year)
 
 
 def _pending(question: str, answer: builder.Answer) -> _Pending | None:
@@ -71,24 +118,23 @@ class AgentSession:
         token = question.strip().casefold().rstrip(".!؟?،,").strip()
         pending = self._pending
         self.reset()
-        if pending is not None and token in _UNCLEAR_REPLIES:
-            token = ""
+        if token in _NO:
+            return _restart(pending.language if pending else builder._language(question, None))
+        reply = _follow_up(token, pending)
         # Never append free text or a changed subject to a previous request.
-        if token and token not in _SHORT_REPLIES and not re.fullmatch(r"[+\-\d.,/،\s]+", token):
+        if reply is None:
             answer = builder.answer_question(question, primary_kpis=primary_kpis)
             self._pending = _pending(question, answer)
             return answer
         if pending is None:
             return _restart(builder._language(question, None))
-        if token in _NO:
-            return _restart(pending.language)
 
         fields, proposed = pending.fields, pending.proposed
-        if token in _YES and proposed is not None:
+        if reply.year is not None:
+            fields = fields._replace(year=reply.year)
+        if reply.confirm and proposed is not None:
             fields = fields._replace(target=proposed)
             proposed = None
-        elif fields.year is None and re.fullmatch(r"\d{4}", token) and int(token) >= 1000:
-            fields = fields._replace(year=int(token))
 
         # Incomplete requests stop inside the loop before accessing any data.
         # A deterministic reply has no model output to report in turn.parsed.

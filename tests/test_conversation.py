@@ -207,6 +207,85 @@ class TestConversation(unittest.TestCase):
         self.assertEqual(self.ask("نعم").turn.result.actual.value, 41199)
         self.model.assert_called_once()
 
+    def test_confirmations_keep_or_explicitly_correct_the_year(self):
+        ar = "كم واحد كان يشتغل بمراكز الرعاية الأولية في 2024؟"
+        en = "How many employees worked at primary care centers in 2024?"
+        for question, text, year, count in (
+            (ar, "إيه", 2024, 41199),
+            (ar, "yes", 2024, 41199),
+            (ar, "إيه بالضبط", 2024, 41199),
+            (ar, "إيه بس أقصد 2023", 2023, 45084),
+            (ar, "ايه، بس اقصد سنة ٢٠٢٢", 2022, 48637),
+            (ar, "إيه بالضبط، بس أقصد ٢٠٢٣", 2023, 45084),
+            (en, "YES, exactly!", 2024, 41199),
+            (en, "Yes, but I meant 2023.", 2023, 45084),
+        ):
+            with self.subTest(text=text):
+                self.model.reset_mock()
+                self.model.return_value = reply("actual", WF, 2024)
+                first = self.ask(question)
+                self.assert_waiting(first)
+                answer = self.ask(text)
+                self.model.assert_called_once()
+                self.assertIsNone(answer.turn.parsed)
+                self.assertEqual(answer.language, first.language)
+                self.assertEqual(answer.turn.result.status, "observed")
+                actual = answer.turn.result.actual
+                self.assertEqual((actual.request.target, actual.request.year, actual.value),
+                                 (WF, year, count))
+
+    def test_correcting_only_the_year_keeps_scope_unconfirmed(self):
+        self.model.return_value = reply("actual", WF, 2024)
+        self.assert_waiting(self.ask("كم موظف بمراكز الرعاية الأولية في 2024؟"))
+        for correction, year in (("أقصد ٢٠٢٢", 2022), ("I meant 2023", 2023)):
+            answer = self.ask(correction)
+            self.assert_waiting(answer)
+            self.assertEqual(answer.turn.result.missing_fields, ("target",))
+            self.assertIn(str(year), answer.text)
+        self.assertEqual(self.ask("إيه بالضبط").turn.result.actual.value, 45084)
+        self.model.assert_called_once()
+
+    def test_invalid_correction_never_confirms_the_old_year(self):
+        self.model.return_value = reply("actual", WF, 2024)
+        first = self.ask("How many employees worked at primary care centers in 2024?")
+        self.assert_waiting(first)
+        for year in ("23", "0000", "-2023", "2023/2024", "2023 2024", "٢٠٢٣.٥"):
+            with self.subTest(year=year):
+                answer = self.ask("Yes, but I meant " + year)
+                self.assert_waiting(answer)
+                self.assertEqual(answer.text, first.text)
+        self.assertEqual(self.ask("yes").turn.result.actual.value, 41199)
+        self.model.assert_called_once()
+
+    def test_compound_replies_need_a_pending_request_and_cannot_be_replayed(self):
+        self.model.return_value = reply("forecast", WF, 2029)
+        self.assert_waiting(self.ask("إيه بس أقصد 2023"))
+        self.model.assert_not_called()
+        self.assert_waiting(self.ask(STAFF))
+        result = self.ask("إيه بس أقصد عام ٢٠٢٥").turn.result
+        self.assertEqual(result.status, "forecasted")
+        self.assertEqual(result.forecast.request.year, 2025)
+        self.assertIsNone(result.actual)
+        self.assert_waiting(self.ask("Yes, exactly"))
+        self.model.assert_called_once()
+
+    def test_affirmative_prefix_does_not_override_a_change_of_subject(self):
+        question = "كم موظف بمراكز الرعاية الأولية في 2024؟"
+        self.model.return_value = reply("actual", WF, 2024)
+        for change in ("إيه بس أقصد القطاع الخاص", "إيه بس أقصد 2023 للقطاع الخاص"):
+            with self.subTest(change=change):
+                self.model.reset_mock()
+                self.assert_waiting(self.ask(question))
+                self.assert_waiting(self.ask(change))
+                self.model.assert_called_with(change)
+                self.assert_waiting(self.ask("إيه بالضبط"))
+                self.assertEqual(self.model.call_count, 2)
+        self.model.side_effect = [reply("actual", WF, 2024), reply("actual", IP, 2023)]
+        self.assert_waiting(self.ask(question))
+        answer = self.ask("Yes, exactly. How many inpatients were in Saudi hospitals in 2023?")
+        self.assertEqual(answer.turn.result.actual.request.target, IP)
+        self.assertEqual(answer.turn.result.actual.value, 3831824)
+
     def test_cancel_and_reset_clear_the_pending_request(self):
         self.model.return_value = reply("forecast", WF, 2029)
         for action in ("لا", "no", "reset"):
