@@ -1,6 +1,6 @@
 # Analytics Architecture
 
-**Project:** Healthcare AI Agent Project (working title)\
+**Project:** Agentic AI Healthcare Analytics and Decision Support System\
 **Scope:** Phases 06.09-06.10 - Extended Healthcare KPIs and Code Refactoring & Optimization\
 **Baseline verified in project environment:** 2026-12-14\
 **Status:** Post-refactoring implementation; final regression verification passed (81/81 tests).

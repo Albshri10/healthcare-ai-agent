@@ -1,11 +1,8 @@
 # Project Charter
 
-## Working project title
+## Project title
 
-Healthcare AI Agent Project
-
-The final public name will be selected after the system's identity and scope are
-fully defined.
+Agentic AI Healthcare Analytics and Decision Support System
 
 ## Problem statement
 

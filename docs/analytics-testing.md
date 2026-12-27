@@ -1,6 +1,6 @@
 # Analytics Testing
 
-**Project:** Healthcare AI Agent Project (working title)\
+**Project:** Agentic AI Healthcare Analytics and Decision Support System\
 **Scope:** Phases 06.09-06.10 - Extended Healthcare KPIs and Code Refactoring & Optimization\
 **Verified baseline:** 2026-12-14\
 **Status:** Post-refactoring verification complete; all 81 tests passed in the project environment.

@@ -1,6 +1,4 @@
-# Healthcare AI Agent Project
-
-> Working title. The final project name will be selected later.
+# Agentic AI Healthcare Analytics and Decision Support System
 
 An extensible healthcare analytics and decision-support project that combines
 data engineering, exploratory data analysis, forecasting, dashboards, and an

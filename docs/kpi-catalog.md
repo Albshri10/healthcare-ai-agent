@@ -1,6 +1,6 @@
 # Healthcare KPI Catalog
 
-**Project:** Healthcare AI Agent Project (working title)\
+**Project:** Agentic AI Healthcare Analytics and Decision Support System\
 **Scope:** Phase 06.09 — Extended Healthcare KPIs; Phase 06.10 — Code Refactoring & Optimization\
 **Baseline verified:** 2026-12-14\
 **Status:** Post-refactoring implementation reference; final regression verification passed.
