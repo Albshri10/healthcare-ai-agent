@@ -35,6 +35,7 @@ class Message(BaseModel):
 
     question: str = Field(min_length=1, max_length=600)
     context: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{43}$")
+    reference: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{43}$")
 
 
 class Reset(BaseModel):
@@ -44,7 +45,7 @@ class Reset(BaseModel):
 
 
 class PendingChats:
-    """Single-use handles for unresolved questions. Never retain answers or tables."""
+    """Single-use handles for a clarification or metric/year. Never retain answers or tables."""
 
     def __init__(self, ttl=900, capacity=128):
         self.ttl = ttl
@@ -122,9 +123,18 @@ def reset(body: Reset):
 def chat(body: Message):
     # FastAPI runs this synchronous path in a worker thread. No lock is held
     # during a model request, database access or forecasting.
-    session = pending.take(body.context) if body.context else AgentSession()
-    if session is None:
-        return JSONResponse({"error": "expired_context"}, status_code=409)
+    if body.context and body.reference:
+        return JSONResponse({"error": "invalid_input"}, status_code=422)
+    if body.context:
+        session = pending.take(body.context)
+        if session is None or session._pending is None:
+            return JSONResponse({"error": "expired_context"}, status_code=409)
+    else:
+        # A missing observation reference must not block a new independent
+        # question or authorize a confirmation. Fall back to a fresh session.
+        session = pending.take(body.reference) if body.reference else None
+        if session is None or session.observed is None:
+            session = AgentSession()
 
     tables = TurnTables()
     try:
@@ -157,6 +167,7 @@ def chat(body: Message):
             "model": MODEL if answer.generated or answer.turn.parsed is not None else None,
             "generated": answer.generated,
             "context": pending.save(session) if waiting else None,
+            "reference": pending.save(session) if session.observed and not waiting else None,
             "follow_up": follow_up,
             "report": report,
         }, status_code=503 if error else 200)

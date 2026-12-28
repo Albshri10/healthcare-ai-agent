@@ -50,6 +50,53 @@ class YearOverYear:
     reason: str | None = None
 
 
+@dataclass(frozen=True, slots=True)
+class ComponentChange:
+    group: str
+    difference: int
+    sources: tuple[str, ...]
+
+
+def get_components(change: YearOverYear, table: pd.DataFrame | None) -> tuple[ComponentChange, ...]:
+    """Reconcile two exclusive partitions with the annual evidence, never with forecasts."""
+    if table is None:
+        return ()  # A caller may supply just an annual KPI table.
+    now, before = change.current, change.previous
+    if change.status != "observed" or before is None:
+        raise ValueError("Expected a verified pair of observations.")
+    staff = now.request.target == "total_workforce"
+    group, value, unit, source = (
+        ("category_name", "category_workforce", "workforce_unit", "category_source_files")
+        if staff else ("sector_name", "inpatient_count", "sector_inpatients_unit", "sector_source_file")
+    )
+    expected = ({"Physicians", "Dentists", "Nurses", "Midwives", "Pharmacists", "Allied health Personnel"}
+                if staff else {"MoH", "Private Sector", "Other Governmental Sector"})
+
+    def partition(row):
+        part = table.loc[table["year"].eq(row.request.year)]
+        if (not part[group].is_unique or set(part[group]) != expected
+                or not part[unit].eq("count").all() or not part["scope"].eq(row.evidence.scope).all()):
+            raise ValueError("Invalid breakdown coverage.")
+        counts, files = {}, {}
+        for key, number, names in part[[group, value, source]].itertuples(index=False, name=None):
+            counts[key] = _as_count(number)
+            names = names if staff else (names,)
+            if (counts[key] < 0 or not isinstance(names, tuple) or not names
+                    or not all(isinstance(n, str) and n.strip() for n in names)):
+                raise ValueError("Invalid component evidence.")
+            files[key] = names
+        if sum(counts.values()) != row.value:
+            raise ValueError("Components do not reconcile to the observed count.")
+        return counts, files
+
+    left, first = partition(before)
+    right, last = partition(now)
+    return tuple(
+        ComponentChange(k, right[k] - left[k], tuple(dict.fromkeys(first[k] + last[k])))
+        for k in sorted(expected)
+    )
+
+
 def _as_count(value: object) -> int:
     """Convert pandas numeric scalars without silently truncating fractions."""
     if isinstance(value, bool) or not isinstance(value, Real):

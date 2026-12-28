@@ -1,4 +1,4 @@
-"""Short replies to one pending annual question. Create one session per chat."""
+"""One pending question or a reference to one observed result per chat."""
 
 from dataclasses import dataclass, replace
 import re
@@ -6,8 +6,8 @@ import re
 import pandas as pd
 
 from src.agent import answer_builder as builder
-from src.agent import decision_loop, dialogue
-from src.agent.contracts import Target
+from src.agent import change_questions, decision_loop, dialogue
+from src.agent.contracts import AnnualRequest, Target
 from src.agent.intent_parser import Fields, QuestionTurn
 
 
@@ -99,7 +99,7 @@ def _restart(language: builder.Language) -> builder.Answer:
 
 
 class AgentSession:
-    """Hold checked fields only while awaiting a scope confirmation or year.
+    """A verified metric and year may support a question about the last change.
 
     A new analytical question supersedes the pending request. A definition,
     greeting or help request preserves it. No question text, model output,
@@ -108,9 +108,11 @@ class AgentSession:
 
     def __init__(self) -> None:
         self._pending: _Pending | None = None
+        self.observed: AnnualRequest | None = None
 
     def reset(self) -> None:
         self._pending = None
+        self.observed = None
 
     def ask(self, question: str, *,
             primary_kpis: dict[str, pd.DataFrame] | None = None) -> builder.Answer:
@@ -118,6 +120,9 @@ class AgentSession:
             raise TypeError("Expected a question string.")
         welcome, body = dialogue.opening(question)
         answer = self._respond(body or question, primary_kpis=primary_kpis)
+        result = answer.turn.result
+        if result.status in ("observed", "explained_change") and result.actual:
+            self.observed = result.actual.request
         if welcome and body:
             return replace(answer, text=f"{welcome} {answer.text}")
         return answer
@@ -125,7 +130,7 @@ class AgentSession:
     def _respond(self, question: str, *,
                  primary_kpis: dict[str, pd.DataFrame] | None) -> builder.Answer:
         token = question.strip().casefold().rstrip(".!؟?،,").strip()
-        pending = self._pending
+        pending, previous = self._pending, self.observed
         self.reset()
         if token in _NO:
             return _restart(pending.language if pending else builder._language(question, None))
@@ -133,6 +138,21 @@ class AgentSession:
         # Never append free text or a changed subject to a previous request.
         if reply is None:
             language = builder._language(question, None)
+            why = change_questions.resolve(question, previous)
+            if why is not None:
+                fields, proposed = why
+                if fields.target is None and proposed is None:
+                    text = ("أقدر أشرح التغيّر بين سنتين متتاليتين. أي سنة تقصد؟ "
+                            "وهل تقصد كوادر مراكز الرعاية الأولية التابعة لوزارة الصحة أو المنوّمين في مستشفيات المملكة؟"
+                            if language == "ar" else
+                            "I can explain a change between consecutive years. Which year and measure "
+                            "do you mean, Saudi hospital inpatients or Ministry of Health primary care staff?")
+                    result = decision_loop.AgentResult(status="needs_clarification", missing_fields=("target", "year"))
+                    return builder.Answer(text, language, QuestionTurn(None, result))
+                return self._complete(question, _Pending(fields, proposed, language), primary_kpis)
+            if (pending and pending.fields.intent == "explain_change"
+                    and pending.proposed == "total_workforce" and change_questions.restates_staff(question)):
+                return self._complete(question, pending, primary_kpis)
             chat = dialogue.respond(question, ar=language == "ar")
             if chat is not None:
                 if chat.keep_pending:
@@ -141,7 +161,10 @@ class AgentSession:
                 return builder.Answer(chat.text, language, turn, generated=chat.generated)
             answer = builder.answer_question(question, primary_kpis=primary_kpis)
             # A request for a label definition neither confirms nor replaces a pending question.
-            self._pending = pending if answer.turn.result.status == "explained" else _pending(question, answer)
+            if answer.turn.result.status == "explained":
+                self._pending, self.observed = pending, previous
+            else:
+                self._pending = _pending(question, answer)
             return answer
         if pending is None:
             return _restart(builder._language(question, None))
@@ -153,12 +176,17 @@ class AgentSession:
             fields = fields._replace(target=proposed)
             proposed = None
 
+        return self._complete(question, _Pending(fields, proposed, pending.language), primary_kpis)
+
+    def _complete(self, question: str, pending: _Pending,
+                  primary_kpis: dict[str, pd.DataFrame] | None) -> builder.Answer:
+        fields, proposed = pending.fields, pending.proposed
         # Incomplete requests stop inside the loop before accessing any data.
         # A deterministic reply has no model output to report in turn.parsed.
         result = decision_loop.run_agent(**fields._asdict(), primary_kpis=primary_kpis)
         turn = QuestionTurn(None, result)
         if result.status == "needs_clarification":
-            self._pending = _Pending(fields, proposed, pending.language)
+            self._pending = pending
             text = builder.clarification_prompt(
                 result.missing_fields, fields.year, proposed, ar=pending.language == "ar"
             )

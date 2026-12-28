@@ -21,6 +21,12 @@ _TABLES = {
     "total_inpatients": "inpatients_annual",
     "total_workforce": "phc_workforce_annual",
 }
+_CALCULATIONS = {
+    "inpatients_annual": primary_kpis.calculate_inpatients_annual_kpis,
+    "phc_workforce_annual": primary_kpis.calculate_phc_workforce_annual_kpis,
+    "inpatients_sector": primary_kpis.calculate_inpatients_sector_kpis,
+    "phc_workforce_category": primary_kpis.calculate_phc_workforce_category_kpis,
+}
 
 
 class TurnTables(dict[str, pd.DataFrame]):
@@ -36,12 +42,7 @@ class TurnTables(dict[str, pd.DataFrame]):
         self.load_failed = False
 
     def __missing__(self, key):
-        if key == "inpatients_annual":
-            calculate = primary_kpis.calculate_inpatients_annual_kpis
-        elif key == "phc_workforce_annual":
-            calculate = primary_kpis.calculate_phc_workforce_annual_kpis
-        else:
-            raise KeyError(key)
+        calculate = _CALCULATIONS[key]
         if self._datasets is None:
             try:
                 self._datasets = load_primary_data()
@@ -54,7 +55,7 @@ class TurnTables(dict[str, pd.DataFrame]):
 
     def get(self, key, default=None):
         # dict.get normally bypasses __missing__. Invalid datasets must raise.
-        return self[key] if key in _TABLES.values() else default
+        return self[key] if key in _CALCULATIONS else default
 
 
 def build_report(result: AgentResult, tables: TurnTables) -> dict | None:

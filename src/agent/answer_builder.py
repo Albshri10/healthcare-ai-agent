@@ -14,6 +14,7 @@ import pandas as pd
 
 from src.agent import intent_parser
 from src.agent.contracts import AnnualResult
+from src.agent.decision_loop import AgentResult
 from src.agent.forecasting_tool import ForecastComparison
 from src.agent.intent_parser import QuestionTurn, ScopeHint, clarification_scope
 
@@ -46,11 +47,12 @@ def _metric(row: AnnualResult, ar: bool) -> str:
             else "the staff count at Ministry of Health primary care centers")
 
 
-def _sources(ar: bool, *rows: AnnualResult) -> str:
+def _sources(ar: bool, *rows: AnnualResult, extra: tuple[str, ...] = ()) -> str:
     names = dict.fromkeys(
         PureWindowsPath(path).name for row in rows if row.evidence
         for path in row.evidence.source_files
     )
+    names.update(dict.fromkeys(PureWindowsPath(path).name for path in extra))
     files = "، ".join(names) if ar else ", ".join(names)
     return f"البيانات من {files}" if ar else f"Data from {files}"
 
@@ -89,6 +91,91 @@ def _annual_change(previous: AnnualResult, current: AnnualResult, pct: float, ar
     verb = "rose" if pct > 0 else "fell"
     return (f"From {first} to {last}, {metric} {verb} by {rate}, "
             f"from {previous.value:,} to {current.value:,}.")
+
+
+_GROUPS = {
+    "Physicians": ("الأطباء", "physicians"),
+    "Dentists": ("أطباء الأسنان", "dentists"),
+    "Nurses": ("التمريض", "nurses"),
+    "Midwives": ("القبالة", "midwives"),
+    "Pharmacists": ("الصيادلة", "pharmacists"),
+    "Allied health Personnel": ("المهن الصحية المساندة", "allied health personnel"),
+    "MoH": ("مستشفيات وزارة الصحة", "Ministry of Health hospitals"),
+    "Other Governmental Sector": ("المستشفيات الحكومية الأخرى", "other government hospitals"),
+    "Private Sector": ("مستشفيات القطاع الخاص", "private hospitals"),
+}
+
+
+def _breakdown(result: AgentResult, delta: int, ar: bool) -> str:
+    if not result.components:
+        return ("لا يتوفر تفصيل موثوق يبيّن أين حدث التغيّر." if ar else
+                "A verified breakdown of the change is unavailable.")
+    rows = sorted(result.components, key=lambda r: -abs(r.difference))
+    same = [r for r in rows if r.difference * delta > 0]
+    offsets = sum(abs(r.difference) for r in rows if r.difference * delta < 0)
+    if ar:
+        movements = [f"{_GROUPS[r.group][0]} بمقدار {abs(r.difference):,}" for r in same]
+        verb = "ارتفع" if delta > 0 else "انخفض"
+        line = f"{verb} العدد في " + "، وفي ".join(movements) + "."
+        if offsets:
+            reverse = "انخفاض" if delta > 0 else "ارتفاع"
+            line += f" وقابل ذلك {reverse} إجمالي قدره {offsets:,} في بقية الفئات."
+    else:
+        adjective = "more" if delta > 0 else "fewer"
+        groups = [_GROUPS[r.group][1] for r in same]
+        if result.actual.request.target == "total_inpatients":
+            groups = ["inpatients in " + g for g in groups]
+        movements = [f"{abs(r.difference):,} {adjective} {g}" for r, g in zip(same, groups)]
+        line = "The data show " + ", ".join(movements) + "."
+        if offsets:
+            reverse = "decrease" if delta > 0 else "increase"
+            line += f" The other groups recorded a combined {reverse} of {offsets:,}."
+    return line
+
+
+def _explain_change(result: AgentResult, ar: bool) -> str:
+    """Describe contributions separately from hypotheses that need additional records."""
+    change = result.year_over_year
+    if not change or change.status != "observed" or not change.previous or change.yoy_pct is None:
+        return _failure(None, ar)
+    before, now = change.previous, change.current
+    delta = now.value - before.value
+    sources = _sources(ar, before, now, extra=tuple(s for row in result.components for s in row.sources))
+    if not delta:
+        return f"{_annual_change(before, now, change.yoy_pct, ar)}\n{sources}"
+    metric = _metric(now, ar)
+    first, last = before.request.year, now.request.year
+    rate = _percent(change.yoy_pct, ar)
+    if ar:
+        verb = "ارتفع" if delta > 0 else "انخفض"
+        facts = (f"{verb} {metric} بمقدار {abs(delta):,} ({rate})، "
+                 f"من {before.value:,} عام {first} إلى {now.value:,} عام {last}.")
+    else:
+        verb = "rose" if delta > 0 else "fell"
+        facts = (f"From {first} to {last}, {metric} {verb} by {abs(delta):,} ({rate}), "
+                 f"from {before.value:,} to {now.value:,}.")
+    if now.request.target == "total_workforce":
+        flow = ("عدد المنضمين إلى المراكز أكبر من عدد المغادرين" if delta > 0 else
+                "عدد المغادرين للمراكز أكبر من عدد المنضمين إليها")
+        english = "more staff joined than left" if delta > 0 else "more staff left than joined"
+        focus = ""
+        focus_en = ""
+        if result.components:
+            lead = (max if delta > 0 else min)(result.components, key=lambda r: r.difference)
+            if sum(r.difference == lead.difference for r in result.components) == 1:
+                focus = f"، وابدأ بفئة {_GROUPS[lead.group][0]}"
+                focus_en = f", starting with {_GROUPS[lead.group][1]}"
+        check = (f"الأعداد وحدها ما تثبت السبب. ممكن يكون {flow}، أو تغيّرت المراكز المشمولة في الحصر. "
+                 f"للتحقق، قارن سجلات التعيين والمغادرة والنقل وقوائم المراكز للسنتين{focus}." if ar else
+                 f"These counts alone cannot establish a cause. Possible explanations include changes in "
+                 f"reporting coverage or a staffing imbalance ({english}). Check hiring, departures, "
+                 f"transfers and the lists of reporting centers for both years{focus_en}.")
+    else:
+        check = ("الأعداد وحدها ما تثبت السبب. قد يتغيّر عدد إحالات التنويم أو نطاق المستشفيات المشمولة. "
+                 "للتحقق، قارن سجلات الإحالات وقوائم المستشفيات المبلّغة في السنتين." if ar else
+                 "These counts alone cannot establish a cause. Referrals or reporting coverage may have "
+                 "changed. Compare referral records and lists of reporting hospitals for both years.")
+    return "\n".join((facts, _breakdown(result, delta, ar), check, sources))
 
 
 def _approx(value: float, ar: bool) -> str:
@@ -278,6 +365,8 @@ def _unavailable(turn: QuestionTurn, ar: bool) -> str:
 def _render(question: str, turn: QuestionTurn, ar: bool) -> str:
     result = turn.result
     a, f, change, comparison = result.actual, result.forecast, result.year_over_year, result.comparison
+    if result.status == "explained_change":
+        return _explain_change(result, ar)
     if result.status == "explained":
         actual = ("«فعلي» يعني أن العدد مسجّل في بيانات السنة نفسها." if ar else
                   "An actual count is the number recorded in the data for that year.")

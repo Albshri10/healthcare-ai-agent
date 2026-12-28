@@ -96,8 +96,8 @@ class TestWebChat(unittest.TestCase):
             })}],
         }).encode()
 
-    def ask(self, question, context=None, status=200):
-        actual, body = request("/api/chat", {"question": question, "context": context})
+    def ask(self, question, context=None, status=200, *, reference=None):
+        actual, body = request("/api/chat", {"question": question, "context": context, "reference": reference})
         self.assertEqual(actual, status, body)
         return json.loads(body)
 
@@ -554,6 +554,175 @@ class TestWebChat(unittest.TestCase):
                 self.assertEqual(self.ask(question)["status"], "needs_clarification")
         self.assertEqual(self.model.call_count, 5)
         self.loader.assert_called_once()
+
+    def workforce_card(self, year=2024):
+        self.reply("year_over_year", WF, year)
+        first = self.ask(f"كيف تغيّر عدد العاملين بمراكز الرعاية الأولية التابعة لوزارة الصحة في {year} مقارنة بعام {year-1}؟")
+        self.assertEqual(first["status"], "observed")
+        self.assertIsNone(first["context"])
+        self.assertIsNone(first["follow_up"])
+        self.assertTrue(first["reference"])
+        return first["reference"]
+
+    def test_why_after_annual_table_and_definition(self):
+        # Change the composition while preserving the annual total.
+        df = self.loader.return_value["phc_workforce"]
+        staff = df.year.eq(2024) & df.nationality_name.eq("Saudi")
+        df.loc[staff & df.category_name.eq("Physicians"), "workforce_count"] -= 200
+        df.loc[staff & df.category_name.eq("Nurses"), "workforce_count"] += 200
+        handle = self.workforce_card()
+        meaning = self.ask("وش يعني العدد الفعلي", reference=handle)
+        self.assertNotEqual(meaning["reference"], handle)
+        self.assertEqual(meaning["topic"], "actual")
+        self.loader.assert_called_once()
+        ans = self.ask("طيب ليه انخفض عدد العاملين؟ وش الأسباب المحتملة؟", reference=meaning["reference"])
+        self.assertEqual(ans["status"], "explained_change")
+        for word in ("2023", "2024", "45,084", "41,199", "3,885", "8.62%", "الأطباء", "4,085",
+                     "200", "ما تثبت السبب", "للتحقق", "workforce_detail.csv"):
+            self.assertIn(word, ans["text"])
+        self.assertIsNone(ans["report"])
+        self.assertFalse(ans["generated"])
+        self.assertIsNone(ans["model"])
+        self.assertEqual(self.loader.call_count, 2)
+        self.model.assert_called_once()
+
+    def test_why_without_a_card_keeps_the_operation_during_clarification(self):
+        first = self.ask("طيب ليه انخفض عدد العاملين؟ وش الأسباب المحتملة؟")
+        self.assertEqual(first["status"], "needs_clarification")
+        scope = self.ask("العاملين في مراكز الرعاية الاوليه", first["context"])
+        self.assertTrue(scope["follow_up"]["confirm"])
+        year = self.ask("إيه بالضبط", scope["context"])
+        self.assertEqual(year["text"], "ما السنة المطلوبة؟")
+        self.loader.assert_not_called()
+        answer = self.ask("٢٠٢٤", year["context"])
+        self.assertEqual(answer["status"], "explained_change")
+        self.assertIn("3,885", answer["text"])
+        self.assertIsNone(answer["context"])
+        self.loader.assert_called_once()
+        self.model.assert_not_called()
+
+    def test_why_uses_last_displayed_year_or_explicit_correction_not_max_year(self):
+        handle = self.workforce_card(2023)
+        answer = self.ask("What caused the decline?", reference=handle)
+        self.assertIn("3,553", answer["text"])
+        self.assertNotIn("41,199", answer["text"])
+        other = self.ask("ليش نزل العدد عام ٢٠٢٢؟", reference=answer["reference"])
+        self.assertIn("ارتفع", other["text"])
+        self.assertIn("7,645", other["text"])
+        self.assertNotIn("انخفض", other["text"])
+        self.assertNotIn("3,885", other["text"])
+
+    def test_why_inpatient_sector_evidence_uses_the_same_snapshot(self):
+        self.reply("actual", IP, 2024)
+        ref = self.ask(INPATIENTS)["reference"]
+        ans = self.ask("Why did it drop? What are the possible reasons?", reference=ref)
+        self.assertEqual(ans["status"], "explained_change")
+        self.assertEqual(ans["language"], "en")
+        for phrase in ("201,490", "5.26%", "Ministry of Health hospitals", "cannot establish",
+                       "inpatients_total.csv", "test_sectors.csv"):
+            self.assertIn(phrase, ans["text"])
+        self.assertNotIn("workforce", ans["text"])
+        self.assertEqual(self.loader.call_count, 2)
+        self.model.assert_called_once()
+
+    def test_why_respects_different_scopes_and_dates(self):
+        for query in ("ليه انخفض عدد العاملين بالقطاع الخاص؟", "Why did staff and inpatients drop?",
+                      "ليش انخفض عدد العاملين في الرياض؟", "Why did staff fall in 2021 and 2024?",
+                      "ليه انخفض عدد العاملين في -2024؟", "ليه انخفض عدد العاملين في المستشفيات؟",
+                      "ليش انخفض عدد المنومين؟", "ليه انخفض عدد الأطباء؟", "Why did the forecast drop?"):
+            with self.subTest(query=query):
+                ref = self.workforce_card()
+                self.loader.reset_mock()
+                reply = self.ask(query, reference=ref)
+                self.assertEqual(reply["status"], "needs_clarification")
+                self.assertNotIn("41,199", reply["text"])
+                self.assertIsNone(reply["reference"])
+                self.loader.assert_not_called()
+
+    def test_observation_reference_is_single_use_and_separate_from_approval(self):
+        a, b = self.workforce_card(), self.workforce_card(2023)
+        self.assertNotEqual(a, b)
+        self.assertEqual(request("/api/reset", {"context": a})[0], 200)
+        self.loader.reset_mock()
+        self.assertEqual(self.ask("ليش انخفض؟", reference=a)["status"], "needs_clarification")
+        self.loader.assert_not_called()
+        reply = self.ask("Why did it fall?", reference=b)
+        self.assertIn("45,084", reply["text"])
+        self.assertNotIn("41,199", reply["text"])
+        self.assertEqual(self.ask("Why?", reference=b)["status"], "needs_clarification")
+        self.assertEqual(self.ask("yes", reference=reply["reference"])["status"], "needs_clarification")
+        self.loader.assert_called_once()
+
+    def test_why_does_not_authorize_ambiguous_or_expired_handles(self):
+        ref = self.workforce_card()
+        self.reply("actual", None, 2024)
+        awaiting = self.ask(STAFF)["context"]
+        self.loader.reset_mock()
+        self.ask("yes", context=awaiting, reference=ref, status=422)
+        self.ask("yes", reference="bad", status=422)
+        self.assertEqual(self.ask("yes", reference=awaiting)["status"], "needs_clarification")
+        self.ask("yes", context=ref, status=409)
+        with patch.object(main, "monotonic", return_value=200.0) as clock:
+            self.reply("actual", IP, 2024)
+            other = self.ask(INPATIENTS)["reference"]
+            clock.return_value += 901
+            self.assertEqual(self.ask("Why?", reference=other)["status"], "needs_clarification")
+        self.loader.assert_called_once()
+
+    def test_why_cannot_explain_a_forecast_as_an_observation(self):
+        for intent, year, text in (
+            ("forecast", 2025, "Forecast inpatients in Saudi hospitals in 2025."),
+            ("compare_next_year", 2024, "Compare inpatients in Saudi hospitals in 2024 with the forecast for 2025."),
+        ):
+            previous = self.workforce_card()
+            self.reply(intent, IP, year)
+            ans = self.ask(text, reference=previous)
+            self.assertIn(ans["status"], ("forecasted", "compared"))
+            self.assertIsNone(ans["reference"])
+            self.loader.reset_mock()
+            self.assertEqual(self.ask("Why did it fall?", reference=ans["reference"])["status"], "needs_clarification")
+            self.loader.assert_not_called()
+
+    def test_changed_data_shift_the_explanation_without_an_extra_query(self):
+        for df in self.loader.return_value.values():
+            df["year"] += 5
+        ref = self.workforce_card(2029)
+        df = self.loader.return_value["phc_workforce"]
+        df.loc[df.year.eq(2029) & df.category_name.eq("Dentists"), "workforce_count"] += 2500
+        self.loader.reset_mock()
+        ans = self.ask("Why did the staff count change?", reference=ref)
+        for word in ("2028", "2029", "46,199", "1,115", "5,000", "dentists", "3,885"):
+            self.assertIn(word, ans["text"])
+        self.assertNotIn("8.62%", ans["text"])
+        self.loader.assert_called_once()
+
+    def test_why_handles_unavailable_unchanged_and_invalid_evidence(self):
+        def why(year):
+            return self.ask(f"ليش انخفض عدد العاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة عام {year}؟")
+        for year in (2020, 2025):
+            answer = why(year)
+            self.assertEqual(answer["status"], "unavailable")
+            self.assertIsNone(answer["report"])
+            self.assertNotIn("للتحقق", answer["text"])
+        df = self.loader.return_value["phc_workforce"]
+        df.loc[df.year.eq(2024), "workforce_count"] = df.loc[df.year.eq(2023), "workforce_count"].to_numpy()
+        self.assertIn("استقر", why(2024)["text"])
+        self.assertNotIn("للتحقق", why(2024)["text"])
+        with patch.object(evidence, "load_primary_data", side_effect=RuntimeError("secret sql detail")):
+            unavailable = self.ask("Why did inpatients in Saudi hospitals fall in 2024?", status=503)
+        self.assertEqual(unavailable["error"], "data_source")
+        self.assertNotIn("secret", str(unavailable))
+        self.model.assert_not_called()
+
+    def test_unreconciled_categories_must_not_be_used(self):
+        table = evidence.TurnTables()["phc_workforce_category"].copy()
+        table.loc[table.year.eq(2024), "category_workforce"] += 1
+        with patch.dict(evidence._CALCULATIONS, phc_workforce_category=lambda data: table):
+            ans = self.ask("Why did staff at MoH primary care centers decline in 2024?", status=503)
+        self.assertEqual(ans["error"], "agent")
+        self.assertNotIn("physicians", ans["text"])
+        self.assertIsNone(ans["reference"])
+        self.assertIsNone(ans["report"])
 
     def test_change_uses_analytics_and_one_load(self):
         self.reply("year_over_year", IP, 2024)

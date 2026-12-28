@@ -134,7 +134,8 @@ def _decode(text: str) -> Fields:
     if set(obj) != set(Fields._fields):
         raise InvalidResponse("Unexpected fields.")
     fields = Fields(**obj)
-    if fields.intent is not None and fields.intent not in get_args(Intent):
+    # Only the bounded change-question resolver may use a previous result.
+    if fields.intent == "explain_change" or (fields.intent is not None and fields.intent not in get_args(Intent)):
         raise InvalidResponse("Unknown intent.")
     if fields.target is not None and fields.target not in get_args(Target):
         raise InvalidResponse("Unknown target.")

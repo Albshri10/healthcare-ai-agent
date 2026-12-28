@@ -11,9 +11,9 @@ from app.evidence import TurnTables
 from app.main import Message, chat
 
 
-def ask(question):
+def ask(question, *, reference=None):
     print(f"\n> {question}", flush=True)
-    response = chat(Message(question=question))
+    response = chat(Message(question=question, reference=reference))
     answer = json.loads(response.body)
     print(answer.get("text") or answer.get("error", "Request failed."))
     source = "Qwen" if answer.get("generated") else "Application"
@@ -30,6 +30,43 @@ def matches_card(answer, year, kind, value=None):
     point = report["points"][-1]
     return (point["year"] == year and point["kind"] == kind and point["value"] is not None
             and (value is None or point["value"] == value))
+
+
+def check_change():
+    """Run the browser's three turns without requiring a running web server."""
+    try:
+        annual = TurnTables()["phc_workforce_annual"].set_index("year")
+        year = int(annual.index.max())
+        before = int(annual.at[year - 1, "total_workforce"])
+        now = int(annual.at[year, "total_workforce"])
+        if before == 0:
+            raise ValueError("Zero baseline")
+    except Exception:
+        print("STOPPED | Check SQL and two consecutive workforce years with a nonzero baseline.")
+        return 2
+    card = ask(f"كيف تغيّر عدد العاملين بمراكز الرعاية الأولية التابعة لوزارة الصحة في {year} مقارنة بعام {year - 1}؟")
+    report = card.get("report") or {}
+    if (card.get("status") != "observed" or report.get("target") != "total_workforce"
+            or not report.get("comparison") or not card.get("reference")):
+        print("REVIEW | Expected an observed workforce comparison.")
+        return 1
+
+    label = ask("وش يعني العدد الفعلي", reference=card["reference"])
+    if (label.get("topic") != "actual" or not label.get("reference")
+            or label["reference"] == card["reference"]):
+        print("REVIEW | Definition lost the previous observation.")
+        return 1
+    verb = "انخفض" if now < before else "ارتفع" if now > before else "ما تغير"
+    why = ask(f"طيب ليه {verb} عدد العاملين؟ وش الأسباب المحتملة؟", reference=label["reference"])
+    text = why.get("text", "")
+    expected = [str(year - 1), str(year), f"{before:,}", f"{now:,}"]
+    if now != before:
+        expected.extend((f"{abs(now - before):,}", report.get("display_pct") or "missing",
+                         "ما تثبت السبب", "للتحقق", "بمقدار"))
+    ok = (why.get("status") == "explained_change" and not why.get("generated")
+          and all(s in text for s in expected) and "لا يتوفر تفصيل" not in text)
+    print("PASS" if ok else "REVIEW", "| Workforce follow-up matches SQL after a definition")
+    return 0 if ok else 1
 
 
 def main():
@@ -75,4 +112,4 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(check_change() if sys.argv[1:] == ["--change"] else main())

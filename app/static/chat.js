@@ -55,7 +55,7 @@ const examples = {
   },
 };
 
-let active = null, context = null, inFlight = null;
+let active = null, context = null, observation = null, inFlight = null;
 let night = false;
 const turns = [];
 const narrow = matchMedia('(max-width:900px)');
@@ -250,8 +250,9 @@ async function ask(input, example = null) {
   if (question === '/reset') { reset(); return; }
   const controller = new AbortController();
   const turn = {input: question, view:'plot', answer:null};
-  const token = context;
-  context = null;
+  // Only send the server's single-use handle, never chart values or old text.
+  const body = {question, context, reference: observation};
+  context = observation = null;
   active = example;
   inFlight = controller;
   turns.push(turn);
@@ -260,7 +261,7 @@ async function ask(input, example = null) {
   refresh(true);
   const timeout = setTimeout(() => controller.abort(), 90000);
   try {
-    const response = await post('chat', {question, context:token}, controller.signal);
+    const response = await post('chat', body, controller.signal);
     const data = await response.json();
     if (inFlight !== controller) return;
     if (response.ok && typeof data.text === 'string') {
@@ -275,6 +276,7 @@ async function ask(input, example = null) {
         if (illustration) data.text += '\n' + illustration;
       }
       context = data.context;
+      observation = data.reference ?? null;
       turn.answer = data;
     } else {
       turn.answer = {error:data.error || 'internal', text:data.text, language:data.language};
@@ -291,9 +293,9 @@ async function ask(input, example = null) {
 }
 
 function reset() {
-  const previous = context;
+  const previous = context ?? observation;
   inFlight?.abort();
-  inFlight = context = active = null;
+  inFlight = context = observation = active = null;
   turns.length = 0;
   $('question').value = '';
   closeRail();
