@@ -724,6 +724,165 @@ class TestWebChat(unittest.TestCase):
         self.assertIsNone(ans["reference"])
         self.assertIsNone(ans["report"])
 
+    def test_review_after_a_definition_and_explanation(self):
+        ref = self.workforce_card()
+        label = self.ask("وش يعني العدد الفعلي؟", reference=ref)
+        why = self.ask("وش سبب التغيّر؟", reference=label["reference"])
+        self.loader.reset_mock()
+        review = self.ask("طيب وش تنصح أراجع؟", reference=why["reference"])
+        self.assertEqual(review["status"], "reviewed_change")
+        self.assertFalse(review["generated"])
+        self.assertIsNone(review["model"])
+        self.assertIsNone(review["report"])
+        self.assertNotEqual(why["reference"], review["reference"])
+        self.assertTrue(review["reference"])
+        for word in ("2022", "2023", "2024", "7.31%", "8.62%", "تكرّر الانخفاض",
+                     "الأطباء", "3,885", "لا يثبت وجود عجز", "workforce_detail.csv"):
+            self.assertIn(word, review["text"])
+        self.loader.assert_called_once()
+        self.model.assert_called_once()
+        self.assertEqual(self.ask("Why?", reference=review["reference"])["status"], "explained_change")
+
+    def test_review_separates_hospital_reversal_from_staffing(self):
+        self.reply("actual", IP, 2024)
+        ref = self.ask(INPATIENTS)["reference"]
+        ans = self.ask("What should I review?", reference=ref)
+        self.assertEqual(ans["status"], "reviewed_change")
+        for phrase in ("direction reversed", "41.79%", "5.26%", "Ministry of Health hospitals",
+                       "201,490", "occupancy", "inpatients_total.csv", "test_sectors.csv"):
+            self.assertIn(phrase, ans["text"])
+        self.assertNotIn("staff", ans["text"])
+        self.assertEqual(self.loader.call_count, 2)
+        self.model.assert_called_once()
+
+    def test_review_tracks_the_displayed_year_and_refreshes_the_values(self):
+        data = self.loader.return_value["phc_workforce"]
+        data["year"] += 7
+        ref = self.workforce_card(2030)
+        data.loc[data.year.eq(2030) & data.category_name.eq("Midwives"), "workforce_count"] += 2000
+        self.loader.reset_mock()
+        ans = self.ask("هل الانخفاض مستمر؟", reference=ref)
+        for word in ("2028", "2029", "2030", "49,084", "تكرّر الارتفاع", "القبالة", "4,000"):
+            self.assertIn(word, ans["text"])
+        for word in ("2031", "41,199", "انخفاض", "عجز"):
+            self.assertNotIn(word, ans["text"])
+        self.loader.assert_called_once()
+
+    def test_review_keeps_ties_and_ignores_a_larger_opposing_change(self):
+        data = self.loader.return_value["phc_workforce"]
+        for year, role, delta in ((2023, "Nurses", 5000), (2023, "Physicians", -5000),
+                                  (2024, "Nurses", 1000), (2024, "Physicians", -5115),
+                                  (2024, "Dentists", 4115)):
+            data.loc[data.year.eq(year) & data.category_name.eq(role)
+                     & data.nationality_name.eq("Saudi"), "workforce_count"] += delta
+        reply = self.ask("What do you recommend?", reference=self.workforce_card())
+        for word in ("nurses", "physicians", "4,000", "per group"):
+            self.assertIn(word, reply["text"])
+        self.assertNotIn("dentists", reply["text"])
+
+    def test_review_distinguishes_a_gap_and_a_flat_total(self):
+        source = self.loader.return_value["phc_workforce"]
+        data = source.loc[source.year.ne(2022)].copy()
+        self.loader.return_value["phc_workforce"] = data
+        ans = self.ask("وش تنصح؟", reference=self.workforce_card())
+        self.assertIn("مقارنة سنوية واحدة", ans["text"])
+        self.assertNotIn("تكرّر الانخفاض", ans["text"])
+        self.assertNotIn("2021", ans["text"])
+        data.loc[data.year.eq(2024), "workforce_count"] = data.loc[data.year.eq(2023), "workforce_count"].to_numpy()
+        ans = self.ask("طيب وش التوصيات؟", reference=ans["reference"])
+        self.assertIn("استقر", ans["text"])
+        self.assertNotIn("أكبر انخفاض", ans["text"])
+        self.assertNotIn("إعادة التوزيع", ans["text"])
+
+    def test_review_without_a_confirmed_observation_does_not_load_data(self):
+        self.assertEqual(self.ask("وش تنصح؟")["status"], "needs_clarification")
+        self.reply("actual", None, 2024)
+        prompt = self.ask(STAFF)
+        again = self.ask("وش تنصح نراجع؟", context=prompt["context"])
+        self.assertTrue(again["follow_up"]["confirm"])
+        self.loader.assert_not_called()
+        answer = self.ask("yes", context=again["context"])
+        self.assertEqual(answer["status"], "observed")
+        ref = answer["reference"]
+        self.assertEqual(request("/api/reset", {"context": ref})[0], 200)
+        self.assertEqual(self.ask("Any recommendations?", reference=ref)["status"], "needs_clarification")
+        self.loader.assert_called_once()
+        self.model.assert_called_once()
+
+    def test_review_after_a_forecast_or_with_a_used_reference(self):
+        ref = self.workforce_card()
+        ans = self.ask("وش تنصح؟", reference=ref)
+        self.assertEqual(self.ask("وش تنصح؟", reference=ref)["status"], "needs_clarification")
+        self.reply("forecast", IP, 2025)
+        forecast = self.ask("Forecast inpatients in Saudi hospitals in 2025.", reference=ans["reference"])
+        self.assertEqual(forecast["status"], "forecasted")
+        self.assertIsNone(forecast["reference"])
+        self.loader.reset_mock()
+        self.model.reset_mock()
+        self.assertEqual(self.ask("What should we do next?")["status"], "needs_clarification")
+        self.loader.assert_not_called()
+        self.model.assert_not_called()
+
+    def test_review_cannot_be_selected_by_model_or_by_a_qualified_follow_up(self):
+        self.reply("review_change", WF, 2024)
+        answer = self.ask("كم عدد العاملين بمراكز الرعاية الأولية التابعة لوزارة الصحة في 2024؟", status=503)
+        self.assertEqual(answer["error"], "agent")
+        self.loader.assert_not_called()
+        ref = self.workforce_card()
+        self.loader.reset_mock()
+        self.reply(None, None, None)
+        different = self.ask("وش تنصح أراجع في مستشفيات الرياض عام 2023؟", reference=ref)
+        self.assertNotEqual(different["status"], "reviewed_change")
+        self.assertIsNone(different["reference"])
+        self.assertNotIn("41,199", different["text"])
+        self.loader.assert_not_called()
+
+    def test_review_fails_closed_on_inconsistent_annual_percentages(self):
+        table = evidence.TurnTables()["phc_workforce_annual"]
+        for year in (2023, 2024):
+            with self.subTest(year=year):
+                ref = self.workforce_card()
+                bad = table.copy()
+                bad.loc[bad.year.eq(year), "workforce_yoy_pct"] = 0.01
+                with patch.dict(evidence._CALCULATIONS, phc_workforce_annual=lambda data: bad):
+                    result = self.ask("What should I review?", reference=ref, status=503)
+                self.assertEqual(result["error"], "agent")
+                self.assertIsNone(result["reference"])
+                self.assertNotIn("Start with", result["text"])
+
+    def test_review_requires_adjacent_years_and_a_nonzero_baseline(self):
+        self.reply("actual", WF, 2020)
+        first = self.ask("كم عدد العاملين بمراكز الرعاية الأولية التابعة لوزارة الصحة عام 2020؟")
+        ans = self.ask("وش تنصح؟", reference=first["reference"])
+        self.assertEqual(ans["status"], "unavailable")
+        self.assertNotIn("ابدأ", ans["text"])
+        ref = self.workforce_card()
+        data = self.loader.return_value["phc_workforce"]
+        data.loc[data.year.eq(2023), "workforce_count"] = 0
+        ans = self.ask("What would you recommend?", reference=ref)
+        self.assertEqual(ans["status"], "unavailable")
+        self.assertIn("zero", ans["text"])
+        self.assertIsNone(ans["reference"])
+
+    def test_review_of_annual_only_snapshot_retains_evidence_and_limits_calls(self):
+        from src.agent import answer_builder, decision_loop
+
+        table = evidence.TurnTables()["phc_workforce_annual"]
+        table.loc[table.year.eq(2022), "source_files"] = pd.Series(
+            {i: ("earlier.csv",) for i in table.index[table.year.eq(2022)]}
+        )
+        with patch.object(decision_loop, "_load_data", side_effect=AssertionError):
+            result = decision_loop.run_agent(intent="review_change", target=WF, year=2024,
+                                             primary_kpis={"phc_workforce_annual": table})
+        self.assertEqual(result.status, "reviewed_change")
+        self.assertEqual(result.review.pattern, "continued")
+        self.assertEqual([s.tool for s in result.trace], ["get_year_over_year", "get_components", "review_change"])
+        text = answer_builder.format_answer("What should I review?", intent_parser.QuestionTurn(None, result))
+        self.assertIn("earlier.csv", text)
+        self.assertIn("breakdown", text)
+        self.assertNotIn("nurses", text)
+        self.loader.assert_called_once()
+
     def test_change_uses_analytics_and_one_load(self):
         self.reply("year_over_year", IP, 2024)
         r = self.ask("How did inpatients in Saudi hospitals change from 2023 to 2024?")["report"]

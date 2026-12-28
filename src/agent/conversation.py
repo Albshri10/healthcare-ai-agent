@@ -121,7 +121,7 @@ class AgentSession:
         welcome, body = dialogue.opening(question)
         answer = self._respond(body or question, primary_kpis=primary_kpis)
         result = answer.turn.result
-        if result.status in ("observed", "explained_change") and result.actual:
+        if result.status in ("observed", "explained_change", "reviewed_change") and result.actual:
             self.observed = result.actual.request
         if welcome and body:
             return replace(answer, text=f"{welcome} {answer.text}")
@@ -138,6 +138,19 @@ class AgentSession:
         # Never append free text or a changed subject to a previous request.
         if reply is None:
             language = builder._language(question, None)
+            if change_questions.asks_for_review(question):
+                if previous is None:
+                    # Asking for advice cannot confirm an unresolved population.
+                    if pending:
+                        return self._complete(question, pending, primary_kpis)
+                    text = ("اعرض العدد الفعلي أو التغيّر السنوي للمؤشر أولًا، ثم اسألني «وش تنصح أراجع؟»."
+                            if language == "ar" else
+                            "Ask for an observed count or annual change first, then ask what to review.")
+                    result = decision_loop.AgentResult(status="needs_clarification",
+                                                       missing_fields=("target", "year"))
+                    return builder.Answer(text, language, QuestionTurn(None, result))
+                fields = Fields("review_change", previous.target, previous.year)
+                return self._complete(question, _Pending(fields, None, language), primary_kpis)
             why = change_questions.resolve(question, previous)
             if why is not None:
                 fields, proposed = why

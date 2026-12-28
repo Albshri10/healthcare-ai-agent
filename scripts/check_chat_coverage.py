@@ -69,6 +69,55 @@ def check_change():
     return 0 if ok else 1
 
 
+def check_review():
+    """Check bilingual follow-ups against an independent read of three consecutive years."""
+    tables = TurnTables()
+    for staff in (True, False):
+        target = "total_workforce" if staff else "total_inpatients"
+        key = "phc_workforce_annual" if staff else "inpatients_annual"
+        try:
+            annual = tables[key].set_index("year")[target]
+            year = int(annual.index.max())
+            a, b, c = (int(annual.at[y]) for y in (year - 2, year - 1, year))
+            if not a or not b:
+                raise ValueError("Undefined percentage")
+        except Exception:
+            print("STOPPED | Check SQL, three consecutive observations and nonzero baselines for", target)
+            return 2
+        question = (f"كيف تغيّر عدد العاملين بمراكز الرعاية الأولية التابعة لوزارة الصحة في {year} مقارنة بعام {year-1}؟"
+                    if staff else f"How did the number of inpatients in Saudi hospitals change from {year-1} to {year}?")
+        card = ask(question)
+        report = card.get("report") or {}
+        points = report.get("points") or []
+        if (card.get("status") != "observed" or report.get("target") != target or not card.get("reference")
+                or not points or points[-1].get("kind") != "actual"
+                or points[-1].get("year") != year or points[-1].get("value") != c):
+            print("REVIEW | Expected an observed card for", target, year)
+            return 1
+        follow = "وش تنصح أراجع؟" if staff else "What should I review?"
+        answer = ask(follow, reference=card["reference"])
+        text = answer.get("text", "")
+        expected = [str(year), str(year - 1), f"{b:,}", f"{c:,}"]
+        if b != c:
+            expected.append(str(year - 2))
+            expected.append("ابدأ بمراجعة" if staff else "Start with")
+            for start, end in ((a, b), (b, c)):
+                if start != end:
+                    rate = abs(end - start) / start * 100
+                    expected.append("0.01%" if rate < 0.01 else f"{rate:.2f}%")
+            if a != b:
+                continued = (b - a) * (c - b) > 0
+                expected.append(("تكرّر" if staff else "both annual comparisons") if continued
+                                else ("انعكس" if staff else "direction reversed"))
+        ok = (answer.get("status") == "reviewed_change" and not answer.get("generated")
+              and not answer.get("model") and answer.get("reference") not in (None, card["reference"])
+              and all(item in text for item in expected))
+        print("PASS" if ok else "REVIEW", "| Observed pattern and counts", target, year)
+        if not ok:
+            return 1
+    return 0
+
+
 def main():
     # An independent read supplies a reference value. The chat handler then
     # retrieves its own data. No counts or tables are passed to the model.
@@ -112,4 +161,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--review"]:
+        raise SystemExit(check_review())
     raise SystemExit(check_change() if sys.argv[1:] == ["--change"] else main())

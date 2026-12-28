@@ -34,6 +34,21 @@ _WORDS = re.compile(
 )
 
 
+def asks_for_review(question: str) -> bool:
+    """A short review request must not silently inherit a different year or subgroup."""
+    return bool(re.fullmatch(
+        r"(?:طيب |so )?(?:"
+        r"(?:وش|ايش|شنو|بماذا) (?:تنصح(?:ني|نا)?|تقترح)(?: (?:اراجع|نراجع|اسوي|نسوي)(?: اول| الحين)?| الحين)?|"
+        r"(?:وش|ايش|شنو|ما) (?:هي )?(?:توصياتك|التوصيات|الخطوه التاليه|اولويه المراجعه|الحلول المقترحه)|"
+        r"(?:وش|ايش) (?:اراجع|نراجع|اسوي|نسوي)(?: اول| الحين)?|"
+        r"هل (?:الانخفاض|الارتفاع|التغير|الاتجاه) (?:مستمر|متكرر)|"
+        r"what (?:(?:do|would) you (?:recommend|suggest)|should (?:i|we) (?:review|check|do)(?: first| next)?)|"
+        r"(?:any |your )?recommendations|what (?:s|is) (?:next|the next step)|"
+        r"(?:did (?:the |this )(?:decline|increase|trend) continue|is (?:the |this )trend persistent)"
+        r")", parser._normalize(question),
+    ))
+
+
 def _metric(text: str) -> Target | None:
     if parser._mentions(text, _STAFF):
         return "total_workforce"

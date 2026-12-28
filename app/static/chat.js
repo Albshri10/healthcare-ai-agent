@@ -197,6 +197,12 @@ function answerHTML(turn, index) {
   let html = `<p class="explanation ${a.error ? 'failure' : ''}" ${languageAttrs}>${escapeHTML(text)}</p>`;
   if (a.report) html += reportHTML(turn, index);
   if (latest && a.follow_up && context) html += quickReplies(a.follow_up);
+  if (latest && observation && ['observed', 'explained', 'explained_change'].includes(a.status)) {
+    const follow = [t('وش تنصح أراجع؟', 'What should I review?')];
+    if (a.status !== 'explained_change') follow.unshift(t('وش سبب التغيّر؟', 'What caused the change?'));
+    html += `<div class="quickrow">${follow.map(label =>
+      `<button type="button" class="quick" data-reply>${escapeHTML(label)}</button>`).join('')}</div>`;
+  }
   if (latest && a.error) {
     html += `<div class="quickrow"><button type="button" class="quick" data-edit>
       ${t('تعديل السؤال','Edit question')}</button></div>`;

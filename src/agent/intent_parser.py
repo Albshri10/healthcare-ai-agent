@@ -134,8 +134,8 @@ def _decode(text: str) -> Fields:
     if set(obj) != set(Fields._fields):
         raise InvalidResponse("Unexpected fields.")
     fields = Fields(**obj)
-    # Only the bounded change-question resolver may use a previous result.
-    if fields.intent == "explain_change" or (fields.intent is not None and fields.intent not in get_args(Intent)):
+    # The local follow-up routes are never available to model output.
+    if fields.intent not in (None, "actual", "year_over_year", "forecast", "compare_next_year"):
         raise InvalidResponse("Unknown intent.")
     if fields.target is not None and fields.target not in get_args(Target):
         raise InvalidResponse("Unknown target.")

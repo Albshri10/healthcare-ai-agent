@@ -54,6 +54,36 @@ reasons, use the same script with the change option.
 .\.venv\Scripts\python.exe -I -B .\scripts\check_chat_coverage.py --change
 ~~~
 
+### Choosing what to review
+
+Open an observed workforce or inpatient result and choose **وش تنصح أراجع؟**
+or **What should I review?**. You can also ask after a definition or a change
+explanation. A fresh chat or a forecast requires an observed result first.
+
+For a card ending in year Y, the assistant reads the same measure again and
+compares Y with Y−1, then Y−1 with Y−2. It distinguishes a continuation, a
+reversal and movement after a flat year. A gap or zero baseline in the earlier
+pair means persistence is unknown. An unchanged total may hide offsetting
+changes. A missing or undefined latest comparison cannot produce a review.
+
+The suggested starting point is the occupation or sector with the largest
+change in count in the direction of the latest total change. Ties are kept.
+The review prioritizes records to check. Counts alone cannot establish a
+cause, staffing shortage, quality of care or need for a capacity change.
+Local demand and capacity records would be needed to support those decisions.
+There is no clinical risk score or automatic action.
+
+The local handler uses the single-use observation reference and one fresh
+data load. The model cannot select this route or provide its numbers.
+To check both measures using the local SQL and LM Studio services, run
+
+~~~powershell
+.\.venv\Scripts\python.exe -I -B .\scripts\check_chat_coverage.py --review
+~~~
+
+This smoke test expects three consecutive observations for each measure
+and nonzero baselines. Missing years and zero baselines are covered offline.
+
 ### Explaining annual changes
 
 Select **التغيّر السنوي للكوادر**, ask **وش يعني العدد الفعلي؟**, then ask

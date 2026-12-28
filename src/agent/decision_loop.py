@@ -10,23 +10,26 @@ from typing import Literal, get_args
 
 import pandas as pd
 
-from src.agent import analytics_tool, forecasting_tool
+from src.agent import analytics_tool, decision_support, forecasting_tool
 from src.agent.contracts import AnnualRequest, AnnualResult, Status, Target
 from src.analytics import primary_kpis as kpi
 
 
-Intent = Literal["actual", "year_over_year", "forecast", "compare_next_year", "explain_change"]
+Intent = Literal["actual", "year_over_year", "forecast", "compare_next_year", "explain_change", "review_change"]
 Action = Literal[
-    "get_actual", "get_year_over_year", "get_forecast", "compare_actual_to_forecast", "get_components"
+    "get_actual", "get_year_over_year", "get_forecast", "compare_actual_to_forecast", "get_components",
+    "review_change",
 ]
 LabelTopic = Literal["actual", "forecast", "actual_vs_forecast"]
-Outcome = Literal[Status, "compared", "needs_clarification", "unsupported", "explained", "explained_change", "chat"]
+Outcome = Literal[Status, "compared", "needs_clarification", "unsupported", "explained",
+                  "explained_change", "reviewed_change", "chat"]
 _MAX_CALLS = 3
 
 _FIRST_ACTION: dict[Intent, Action] = {
     "actual": "get_actual",
     "year_over_year": "get_year_over_year",
     "explain_change": "get_year_over_year",
+    "review_change": "get_year_over_year",
     "forecast": "get_forecast",
     "compare_next_year": "get_actual",
 }
@@ -57,6 +60,7 @@ class AgentResult:
     comparison: forecasting_tool.ForecastComparison | None = None
     topic: LabelTopic | None = None
     components: tuple[analytics_tool.ComponentChange, ...] = ()
+    review: decision_support.ChangeReview | None = None
 
 
 def _load_data() -> dict[str, pd.DataFrame]:
@@ -144,13 +148,14 @@ def run_agent(
     change: analytics_tool.YearOverYear | None = None
     comparison: forecasting_tool.ForecastComparison | None = None
     components = ()
+    review = None
     data = None
 
     def finish(status: Outcome, reason: str | None = None) -> AgentResult:
         return AgentResult(
             status=status, trace=tuple(trace), reason=reason,
             actual=actual, forecast=forecast, year_over_year=change, comparison=comparison,
-            components=components,
+            components=components, review=review,
         )
 
     while len(trace) < _MAX_CALLS:
@@ -190,7 +195,18 @@ def run_agent(
                     table = primary_kpis.get("phc_workforce_category" if staff else "inpatients_sector")
                 components = analytics_tool.get_components(change, table)
                 trace.append(ToolStep(action, target, year, "observed" if components else "unavailable", year - 1))
+                if intent == "review_change":
+                    action = "review_change"
+                    continue
                 return finish("explained_change")
+
+            elif action == "review_change":
+                if change is None or primary_kpis is None:
+                    raise ValueError("Missing annual evidence.")
+                review = decision_support.review_change(change, components, primary_kpis=primary_kpis)
+                first = review.prior.previous.request.year if review.prior else year - 1
+                trace.append(ToolStep(action, target, year, review.pattern, first))
+                return finish("reviewed_change")
 
             elif action == "get_forecast":
                 # The engine needs both series. Only complete a snapshot we own,
@@ -227,10 +243,13 @@ def run_agent(
         if result.status in ("error", "unavailable", "abstained"):
             return finish(result.status, result.reason)
 
-        if intent == "explain_change":
-            if change.yoy_pct == 0:
+        if intent in ("explain_change", "review_change"):
+            if change.yoy_pct != 0:
+                action = "get_components"
+            elif intent == "review_change":
+                action = "review_change"
+            else:
                 return finish("explained_change")
-            action = "get_components"
             continue
         if intent != "compare_next_year" or action == "compare_actual_to_forecast":
             return finish(result.status, result.reason)

@@ -178,6 +178,85 @@ def _explain_change(result: AgentResult, ar: bool) -> str:
     return "\n".join((facts, _breakdown(result, delta, ar), check, sources))
 
 
+def _review_change(result: AgentResult, ar: bool) -> str:
+    """Explain the observed pattern and separate checks from conditional planning."""
+    review, change = result.review, result.year_over_year
+    if not review or not change or not change.previous or change.yoy_pct is None:
+        return _failure(None, ar)
+    before, now = change.previous, change.current
+    year = now.request.year
+    prior = review.prior
+    rows = (prior.previous, before, now) if prior else (before, now)
+    source = _sources(ar, *rows, extra=tuple(s for row in result.components for s in row.sources))
+    summary = _annual_change(before, now, change.yoy_pct, ar)
+    if review.pattern == "flat":
+        note = ("تحقّق من التغيّر داخل الفئات. قد تتوازن الزيادات والانخفاضات ويبقى الإجمالي ثابتًا."
+                if ar else "Check the individual groups. Offsetting changes can leave the total unchanged.")
+        return "\n".join((summary, note, source))
+
+    falling = change.yoy_pct < 0
+    if prior:
+        earlier = _percent(prior.yoy_pct, ar)
+        start, middle = prior.previous.request.year, before.request.year
+        if review.pattern == "continued":
+            direction = "الانخفاض" if falling else "الارتفاع"
+            verb = "fell" if falling else "rose"
+            pattern = (f"تكرّر {direction} في آخر مقارنتين سنويتين. بلغت نسبته {earlier} بين عامي {start} و{middle}."
+                       if ar else f"The count {verb} in both annual comparisons, "
+                       f"with a change of {earlier} from {start} to {middle}.")
+        elif review.pattern == "reversed":
+            verb = "ارتفع" if falling else "انخفض"
+            previous_verb = "rose" if falling else "fell"
+            pattern = (f"انعكس الاتجاه. كان العدد قد {verb} بنسبة {earlier} بين عامي {start} و{middle}."
+                       if ar else f"The direction reversed. The count {previous_verb} by {earlier} "
+                       f"from {start} to {middle}.")
+        else:
+            pattern = (f"جاء التغيّر بعد استقرار العدد بين عامي {start} و{middle}." if ar else
+                       f"The count had been unchanged from {start} to {middle}.")
+    else:
+        pattern = ("تتوفر مقارنة سنوية واحدة فقط لهذه الفترة، فلا يمكن تأكيد تكرار التغيّر." if ar else
+                   "Only one annual comparison is available here, so persistence cannot be established.")
+    lines = []
+    if review.leaders:
+        names = (" و" if ar else ", ").join(_GROUPS[r.group][0 if ar else 1] for r in review.leaders)
+        amount = abs(review.leaders[0].difference)
+        change_ar = "انخفاض" if falling else "ارتفاع"
+        change_en = "decline" if falling else "increase"
+        per_group = len(review.leaders) > 1
+        staff = now.request.target == "total_workforce"
+        groups, group = ("الفئات", "فئة") if staff else ("القطاعات", "قطاع")
+        each = f" لكل {group}" if per_group else ""
+        noun = ("staff member" if staff else "inpatient") + ("" if amount == 1 else "s")
+        lines.append(f"ابدأ بمراجعة {names}. في عام {year} بلغ أكبر {change_ar} عددي بين {groups} {amount:,}{each}."
+                     if ar else f"Start with {names}. The largest {change_en} across "
+                     f"{'occupations' if staff else 'sectors'} in {year} was {amount:,} {noun}"
+                     f"{' per group' if per_group else ''}.")
+    lines.extend((summary, pattern))
+    if not review.leaders:
+        lines.append("لا يتوفر تفصيل موثوق لترتيب الفئات." if ar else
+                     "A verified breakdown for prioritizing groups is unavailable.")
+
+    if now.request.target == "total_workforce":
+        lines.append("تحقّق من ثبات المراكز المشمولة بالحصر، ثم راجع سجلات التعيين والمغادرة والنقل."
+                     if ar else "Check which centers reported in both years, then review hiring, departures and transfers.")
+        if falling and review.pattern == "continued":
+            lines.append("الانخفاض وحده لا يثبت وجود عجز. قارن الزيارات بساعات عمل الكوادر في كل مركز. "
+                         "ادرس إعادة التوزيع فقط إذا تأكّد عجز في مركز وفائض في آخر." if ar else
+                         "The decline alone does not establish a shortage. Compare visits with staff hours "
+                         "at each center. Consider redistribution only after verifying both a local shortfall "
+                         "and a surplus elsewhere.")
+        else:
+            lines.append("قبل تعديل خطة الكوادر، راجع حجم الزيارات وساعات العمل والشواغر في كل مركز."
+                         if ar else "Before revising staffing plans, check visits, staff hours and vacancies by center.")
+    else:
+        lines.append("قارن سجلات الإحالات وقوائم المستشفيات المبلّغة في السنتين. "
+                     "قبل تعديل خطة الأسرّة، راجع الإشغال ومدة الإقامة لكل مستشفى خلال الفترة نفسها."
+                     if ar else "Compare referrals and reporting hospitals across the two years. "
+                     "Before changing bed plans, review occupancy and length of stay for each hospital "
+                     "over the same period.")
+    return "\n".join((*lines, source))
+
+
 def _approx(value: float, ar: bool) -> str:
     if 0 < value < 1:
         return "أقل من واحد" if ar else "less than one"
@@ -365,6 +444,8 @@ def _unavailable(turn: QuestionTurn, ar: bool) -> str:
 def _render(question: str, turn: QuestionTurn, ar: bool) -> str:
     result = turn.result
     a, f, change, comparison = result.actual, result.forecast, result.year_over_year, result.comparison
+    if result.status == "reviewed_change":
+        return _review_change(result, ar)
     if result.status == "explained_change":
         return _explain_change(result, ar)
     if result.status == "explained":
