@@ -158,7 +158,21 @@ def chat(body: Message):
                 error = "local_model"
             else:
                 error = "agent"
+        # Hypothetical counts have no date of their own and never enter the time series.
+        extra = {}
+        case = result.scenario
+        if result.status == "scenario" and case and case.baseline == result.actual:
+            extra["scenario"] = {
+                "target": case.baseline.request.target,
+                "year": case.baseline.request.year,
+                "actual": case.baseline.value,
+                "basis_points": case.basis_points,
+                "value": case.value,
+                "difference": case.difference,
+                "percent": case.percent,
+            }
         return JSONResponse({
+            **extra,
             "language": answer.language,
             "text": answer.text,
             "status": result.status,

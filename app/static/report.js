@@ -106,6 +106,29 @@ function table(points, title) {
     </tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
+// A zero-based comparison, independent of historical plots and forecast labels.
+export function scenarioHTML(s) {
+  // For counts outside JS integer precision, keep only the exact server text.
+  if (![s.actual, s.value, s.difference, s.basis_points].every(Number.isSafeInteger)) return '';
+  const size = Math.max(1, s.actual, s.value);
+  const signed = (value, display) =>
+    number((value < 0 ? '−' : value > 0 ? '+' : '') + escapeHTML(display));
+  function bar(label, value) {
+    const width = 100 * value / size;
+    return `<div class="scenario-row"><dt>${label}</dt><dd>${number(fmt(value))}</dd>
+      <dd aria-hidden="true"><svg width="100%" height="8" focusable="false">
+        <rect width="${width}%" height="8" rx="4" fill="currentColor"/></svg></dd></div>`;
+  }
+  const rate = signed(s.basis_points, s.percent);
+  const delta = signed(s.difference, fmt(Math.abs(s.difference)));
+  return `<figure class="scenario">
+    <figcaption><strong>${t('ماذا لو؟','What if?')}</strong>
+      <span>${t('الفرق عن الفعلي','Difference from actual')} ${delta}</span></figcaption>
+    <dl>${bar(t('فعلي','Actual') + ' ' + number(escapeHTML(s.year)), s.actual)}
+      ${bar(t('افتراضي','Hypothetical') + ' ' + rate, s.value)}</dl>
+  </figure>`;
+}
+
 export function reportHTML(turn, index) {
   const r = turn.answer.report;
   const title = loc(metrics[r.target].title);

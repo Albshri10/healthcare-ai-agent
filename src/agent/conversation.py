@@ -6,7 +6,7 @@ import re
 import pandas as pd
 
 from src.agent import answer_builder as builder
-from src.agent import change_questions, decision_loop, dialogue
+from src.agent import change_questions, decision_loop, dialogue, scenario_questions
 from src.agent.contracts import AnnualRequest, Target
 from src.agent.intent_parser import Fields, QuestionTurn
 
@@ -99,7 +99,7 @@ def _restart(language: builder.Language) -> builder.Answer:
 
 
 class AgentSession:
-    """A verified metric and year may support a question about the last change.
+    """A verified metric and year may support change reviews or what-if questions.
 
     A new analytical question supersedes the pending request. A definition,
     greeting or help request preserves it. No question text, model output,
@@ -121,7 +121,7 @@ class AgentSession:
         welcome, body = dialogue.opening(question)
         answer = self._respond(body or question, primary_kpis=primary_kpis)
         result = answer.turn.result
-        if result.status in ("observed", "explained_change", "reviewed_change") and result.actual:
+        if result.status in ("observed", "explained_change", "reviewed_change", "scenario") and result.actual:
             self.observed = result.actual.request
         if welcome and body:
             return replace(answer, text=f"{welcome} {answer.text}")
@@ -138,6 +138,15 @@ class AgentSession:
         # Never append free text or a changed subject to a previous request.
         if reply is None:
             language = builder._language(question, None)
+            scenario = scenario_questions.resolve(question, previous)
+            if scenario is not None:
+                if scenario.baseline is None and pending:
+                    # A hypothetical change cannot confirm a pending scope or year.
+                    reply = self._complete(question, pending, primary_kpis)
+                    intro = ("نحتاج العدد الفعلي أولًا. " if reply.language == "ar"
+                             else "We need an observed count first. ")
+                    return replace(reply, text=intro + reply.text)
+                return self._scenario(question, scenario, language, primary_kpis)
             if change_questions.asks_for_review(question):
                 if previous is None:
                     # Asking for advice cannot confirm an unresolved population.
@@ -190,6 +199,33 @@ class AgentSession:
             proposed = None
 
         return self._complete(question, _Pending(fields, proposed, pending.language), primary_kpis)
+
+    def _scenario(self, question: str, scenario: scenario_questions.WhatIf,
+                  language: builder.Language, primary_kpis: dict[str, pd.DataFrame] | None) -> builder.Answer:
+        base = scenario.baseline
+        if base is None or scenario.basis_points is None:
+            if scenario.basis_points is None:
+                missing = ("basis_points",)
+                text = ("حدّد زيادة أو انخفاضًا بنسبة واحدة، بمنزلتين عشريتين كحد أقصى. "
+                        "أقصى انخفاض هو 100%. اعرض العدد الفعلي ثم جرّب «لو زاد العدد 5%؟»."
+                        if language == "ar" else
+                        "Give one increase or decrease with up to two decimal places. "
+                        "A decrease can be at most 100%. Ask for the actual count, then try "
+                        "“What if it rose by 5%?”")
+            else:
+                missing = ("target", "year")
+                text = ("اعرض أولًا العدد الفعلي للسنة المطلوبة، ثم اسأل عن النسبة. أقدر أحسبها لإجمالي "
+                        "العاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة أو إجمالي المنوّمين في مستشفيات المملكة."
+                        if language == "ar" else
+                        "Ask for an actual count for a specific year first, then apply a percentage. "
+                        "Choose total staff at Ministry of Health primary care centers or total inpatients "
+                        "across Saudi hospitals.")
+            result = decision_loop.AgentResult(status="needs_clarification", missing_fields=missing)
+            return builder.Answer(text, language, QuestionTurn(None, result))
+        result = decision_loop.run_agent(intent="what_if", target=base.target, year=base.year,
+                                         basis_points=scenario.basis_points, primary_kpis=primary_kpis)
+        turn = QuestionTurn(None, result)
+        return builder.Answer(builder.format_answer(question, turn, language=language), language, turn)
 
     def _complete(self, question: str, pending: _Pending,
                   primary_kpis: dict[str, pd.DataFrame] | None) -> builder.Answer:

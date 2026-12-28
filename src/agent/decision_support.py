@@ -1,4 +1,4 @@
-"""Review recent changes in one observed population. No risk scores or forecasts."""
+"""Review observed changes and evaluate user-supplied percentage assumptions."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -8,6 +8,40 @@ from typing import Literal
 import pandas as pd
 
 from src.agent import analytics_tool as analytics
+from src.agent.contracts import AnnualResult
+
+
+def valid_assumption(basis_points: object) -> bool:
+    """A signed change in hundredths of a percent. A count cannot go below zero."""
+    return type(basis_points) is int and -10_000 <= basis_points <= 999_999
+
+
+@dataclass(frozen=True, slots=True)
+class Scenario:
+    """A hypothetical count relative to one observation, with no target date."""
+
+    baseline: AnnualResult
+    basis_points: int
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.baseline, AnnualResult) or self.baseline.status != "observed":
+            raise ValueError("A scenario needs an observed baseline.")
+        if not valid_assumption(self.basis_points):
+            raise ValueError("Invalid scenario assumption.")
+
+    @property
+    def value(self) -> int:
+        # Use integer arithmetic and round the final nonnegative count half up.
+        return (self.baseline.value * (10_000 + self.basis_points) + 5_000) // 10_000
+
+    @property
+    def difference(self) -> int:
+        return self.value - self.baseline.value
+
+    @property
+    def percent(self) -> str:
+        whole, fraction = divmod(abs(self.basis_points), 100)
+        return f"{whole}.{fraction:02d}".rstrip("0").rstrip(".") + "%"
 
 
 @dataclass(frozen=True, slots=True)

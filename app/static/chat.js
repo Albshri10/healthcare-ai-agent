@@ -1,5 +1,5 @@
 import { $, icon, mark, t, loc, escapeHTML } from './ui.js';
-import { explainExample, metrics, paint, reportHTML, showSources } from './report.js';
+import { explainExample, metrics, paint, reportHTML, scenarioHTML, showSources } from './report.js';
 
 // Start with the reference years. Each verified result can move the example
 // dates for its own metric, without querying the database on page load.
@@ -196,12 +196,22 @@ function answerHTML(turn, index) {
   const languageAttrs = inUI ? '' : `lang="${language}" dir="${dir}"`;
   let html = `<p class="explanation ${a.error ? 'failure' : ''}" ${languageAttrs}>${escapeHTML(text)}</p>`;
   if (a.report) html += reportHTML(turn, index);
+  if (a.status === 'scenario' && a.scenario) html += scenarioHTML(a.scenario);
   if (latest && a.follow_up && context) html += quickReplies(a.follow_up);
-  if (latest && observation && ['observed', 'explained', 'explained_change'].includes(a.status)) {
-    const follow = [t('وش تنصح أراجع؟', 'What should I review?')];
-    if (a.status !== 'explained_change') follow.unshift(t('وش سبب التغيّر؟', 'What caused the change?'));
+  if (latest && observation) {
+    const follow = [];
+    if (['observed', 'explained'].includes(a.status)) {
+      follow.push(t('وش سبب التغيّر؟', 'What caused the change?'));
+    }
+    if (['observed', 'explained', 'explained_change'].includes(a.status)) {
+      follow.push(t('وش تنصح أراجع؟', 'What should I review?'));
+    }
+    const draft = (direction, label) =>
+      `<button type="button" class="quick" data-scenario="${direction}">${label}</button>`;
     html += `<div class="quickrow">${follow.map(label =>
-      `<button type="button" class="quick" data-reply>${escapeHTML(label)}</button>`).join('')}</div>`;
+      `<button type="button" class="quick" data-reply>${escapeHTML(label)}</button>`).join('')}
+      ${draft('up', t('ماذا لو زاد العدد؟', 'What if it increased?'))}
+      ${draft('down', t('ماذا لو انخفض؟', 'What if it decreased?'))}</div>`;
   }
   if (latest && a.error) {
     html += `<div class="quickrow"><button type="button" class="quick" data-edit>
@@ -358,7 +368,15 @@ document.addEventListener('click', e => {
   const data = button.dataset;
   if (data.ask) ask(loc(examples[data.ask].question), data.ask);
   else if ('reply' in data) ask(button.textContent);
-  else if ('edit' in data) {
+  else if (data.scenario && observation && !inFlight) {
+    const input = $('question');
+    input.value = data.scenario === 'up'
+      ? t('ماذا لو زاد العدد 5%؟', 'What if it increased by 5%?')
+      : t('ماذا لو انخفض العدد 5%؟', 'What if it decreased by 5%?');
+    const start = input.value.indexOf('5');
+    input.focus();
+    input.setSelectionRange(start, start + 1);
+  } else if ('edit' in data) {
     $('question').value = data.edit ? loc(examples[data.edit].question) : turns.at(-1).input;
     hidePicker();
     $('question').focus();

@@ -15,6 +15,7 @@ import pandas as pd
 from src.agent import intent_parser
 from src.agent.contracts import AnnualResult
 from src.agent.decision_loop import AgentResult
+from src.agent.decision_support import Scenario
 from src.agent.forecasting_tool import ForecastComparison
 from src.agent.intent_parser import QuestionTurn, ScopeHint, clarification_scope
 
@@ -441,9 +442,33 @@ def _unavailable(turn: QuestionTurn, ar: bool) -> str:
     return "البيانات المطلوبة غير متاحة." if ar else "The requested data are unavailable."
 
 
+def _scenario(case: Scenario, ar: bool) -> str:
+    base = case.baseline
+    change = case.difference
+    if ar:
+        assumption = "زيادة" if case.basis_points > 0 else "انخفاض" if case.basis_points < 0 else "تغيّر"
+        detail = (f"بزيادة قدرها {change:,}" if change > 0 else
+                  f"بانخفاض قدره {-change:,}" if change < 0 else "دون فرق")
+        line = (f"سيناريو افتراضي على أساس {_metric(base, True)} لعام {base.request.year}.\n"
+                f"مع افتراض {assumption} بنسبة {case.percent}، يصبح العدد بعد التقريب "
+                f"{case.value:,} مقابل {base.value:,} فعليًا، {detail}."
+                "\nالنسبة من اختيارك، ولا تمثّل النتيجة توقّعًا للسنة القادمة.")
+    else:
+        assumption = "increase" if case.basis_points > 0 else "decrease" if case.basis_points < 0 else "change"
+        delta = "more" if change > 0 else "fewer"
+        detail = f"{abs(change):,} {delta}" if change else "no change"
+        line = (f"What-if scenario based on {_metric(base, False)} in {base.request.year}.\n"
+                f"With an assumed {assumption} of {case.percent}, the rounded count would be "
+                f"{case.value:,} compared with the observed {base.value:,} ({detail})."
+                "\nThis calculation uses your assumption. It does not forecast next year’s count.")
+    return f"{line}\n{_sources(ar, base)}"
+
+
 def _render(question: str, turn: QuestionTurn, ar: bool) -> str:
     result = turn.result
     a, f, change, comparison = result.actual, result.forecast, result.year_over_year, result.comparison
+    if result.status == "scenario" and result.scenario and result.scenario.baseline == a:
+        return _scenario(result.scenario, ar)
     if result.status == "reviewed_change":
         return _review_change(result, ar)
     if result.status == "explained_change":

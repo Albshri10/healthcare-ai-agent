@@ -125,6 +125,39 @@ Saudi hospitals in 2024 with the forecast for 2025.** A forecast can only
 follow the latest observed year for that metric. If more observations have
 been loaded, use the latest observed year and the year after it.
 
+### Trying a percentage change
+
+Start with an actual count or annual change. Choose **ماذا لو زاد العدد؟**
+or **What if it decreased?** and edit the selected percentage before sending.
+You can also type **لو نقص ٢٫٥٪؟** or **What if it rose by 5%?** after a
+definition, an explanation or a review of the same observation.
+
+For a standalone scenario, name the population and baseline year before the
+percentage. For example, ask **لو زاد عدد العاملين بمراكز الرعاية الأولية
+التابعة لوزارة الصحة عام 2024 بنسبة 5%؟** or **What if the inpatient count
+across Saudi hospitals in 2024 fell by 10%?**. The year must have an observed
+count. A missing year, forecast or unconfirmed scope cannot supply a baseline.
+
+Each calculation reads the original metric and year again. A second scenario
+starts from that observation even if another scenario was displayed more
+recently. The app stores only the observation reference. The percentage and
+hypothetical count stay out of the historical series and the forecast model.
+
+The local parser accepts one direction and an unsigned percentage with up to
+four whole digits and two decimal places. A decrease cannot exceed 100%.
+The agent scales the count, rounds the result once to the nearest whole number
+with ties rounded up, then subtracts the actual count to show the difference.
+For example, a 5% increase on 41,199 gives 43,259, a difference of 2,060.
+The two bars use a shared zero baseline. The API returns the assumption in
+hundredths of a percent as signed `scenario.basis_points` and keeps `report` empty.
+
+With SQL and LM Studio running, verify both series against the latest available
+year for each, including two successive assumptions on each observation.
+
+~~~powershell
+.\.venv\Scripts\python.exe -I -B .\scripts\check_chat_coverage.py --what-if
+~~~
+
 ## Behavior and scope
 
 - The browser posts typed questions, suggested questions and follow-ups to

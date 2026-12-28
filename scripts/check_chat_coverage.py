@@ -1,5 +1,6 @@
 """Read-only smoke check of the chat handler with local LM Studio and SQL."""
 
+from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
 import sys
@@ -118,6 +119,52 @@ def check_review():
     return 0
 
 
+def check_what_if():
+    """Check repeated scenarios independently against the latest observed row per series."""
+    tables = TurnTables()
+    for staff in (True, False):
+        target = "total_workforce" if staff else "total_inpatients"
+        key = "phc_workforce_annual" if staff else "inpatients_annual"
+        try:
+            counts = tables[key].set_index("year")[target]
+            year = int(counts.index.max())
+            base = int(counts.at[year])
+        except Exception:
+            print("STOPPED | Check SQL and the latest observation for", target)
+            return 2
+        question = (f"كم بلغ عدد العاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة عام {year}؟"
+                    if staff else f"How many inpatients were recorded across Saudi hospitals in {year}?")
+        observed = ask(question)
+        reference = observed.get("reference")
+        report = observed.get("report") or {}
+        points = report.get("points") or []
+        if (observed.get("status") != "observed" or report.get("target") != target or not reference
+                or not points or points[-1].get("year") != year or points[-1].get("kind") != "actual"
+                or points[-1].get("value") != base):
+            print("REVIEW | Expected an observed count matching SQL for", target, year)
+            return 1
+        cases = (("ماذا لو زاد العدد ٥٪؟", 500), ("طيب لو نقص ٢٫٥٪؟", -250)) if staff else (
+            ("What if it decreased by 10%?", -1000), ("What if it increased by 5%?", 500)
+        )
+        for prompt, bp in cases:
+            answer = ask(prompt, reference=reference)
+            case = answer.get("scenario") or {}
+            new_reference = answer.get("reference")
+            exact = Decimal(base) * (1 + Decimal(bp) / 10000)
+            value = int(exact.to_integral_value(rounding=ROUND_HALF_UP))
+            ok = (answer.get("status") == "scenario" and answer.get("report") is None
+                  and not answer.get("generated") and not answer.get("model")
+                  and new_reference and new_reference != reference and case.get("target") == target
+                  and case.get("year") == year and case.get("actual") == base and case.get("basis_points") == bp
+                  and case.get("value") == value and case.get("difference") == value - base
+                  and all(word in answer.get("text", "") for word in (str(year), f"{base:,}", f"{value:,}")))
+            print("PASS" if ok else "REVIEW", "| Scenario against observed count", target, year, prompt)
+            if not ok:
+                return 1
+            reference = new_reference
+    return 0
+
+
 def main():
     # An independent read supplies a reference value. The chat handler then
     # retrieves its own data. No counts or tables are passed to the model.
@@ -161,6 +208,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--what-if"]:
+        raise SystemExit(check_what_if())
     if sys.argv[1:] == ["--review"]:
         raise SystemExit(check_review())
     raise SystemExit(check_change() if sys.argv[1:] == ["--change"] else main())

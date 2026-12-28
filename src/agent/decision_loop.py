@@ -2,7 +2,8 @@
 
 The caller resolves language and relative dates. For compare_next_year, year
 is the actual baseline; for year_over_year, it is the later observation.
-For actual and forecast, year is the exact year requested.
+For actual and forecast, year is the exact year requested. For what_if,
+year identifies the observation used to scale the hypothetical count.
 """
 
 from dataclasses import dataclass, replace
@@ -15,18 +16,20 @@ from src.agent.contracts import AnnualRequest, AnnualResult, Status, Target
 from src.analytics import primary_kpis as kpi
 
 
-Intent = Literal["actual", "year_over_year", "forecast", "compare_next_year", "explain_change", "review_change"]
+Intent = Literal["actual", "year_over_year", "forecast", "compare_next_year",
+                 "explain_change", "review_change", "what_if"]
 Action = Literal[
     "get_actual", "get_year_over_year", "get_forecast", "compare_actual_to_forecast", "get_components",
-    "review_change",
+    "review_change", "apply_scenario",
 ]
 LabelTopic = Literal["actual", "forecast", "actual_vs_forecast"]
 Outcome = Literal[Status, "compared", "needs_clarification", "unsupported", "explained",
-                  "explained_change", "reviewed_change", "chat"]
+                  "explained_change", "reviewed_change", "scenario", "chat"]
 _MAX_CALLS = 3
 
 _FIRST_ACTION: dict[Intent, Action] = {
     "actual": "get_actual",
+    "what_if": "get_actual",
     "year_over_year": "get_year_over_year",
     "explain_change": "get_year_over_year",
     "review_change": "get_year_over_year",
@@ -61,6 +64,7 @@ class AgentResult:
     topic: LabelTopic | None = None
     components: tuple[analytics_tool.ComponentChange, ...] = ()
     review: decision_support.ChangeReview | None = None
+    scenario: decision_support.Scenario | None = None
 
 
 def _load_data() -> dict[str, pd.DataFrame]:
@@ -113,6 +117,7 @@ def run_agent(
     intent: Intent | None = None,
     target: Target | None = None,
     year: int | None = None,
+    basis_points: int | None = None,
     primary_kpis: dict[str, pd.DataFrame] | None = None,
 ) -> AgentResult:
     """Resolve one goal, checking each tool outcome before choosing the next.
@@ -124,6 +129,11 @@ def run_agent(
         return AgentResult(status="unsupported", reason="Unsupported annual question.")
     if target is not None and target not in get_args(Target):
         return AgentResult(status="unsupported", reason="Unsupported annual target.")
+    if intent == "what_if":
+        if not decision_support.valid_assumption(basis_points):
+            return AgentResult(status="needs_clarification", missing_fields=("basis_points",))
+    elif basis_points is not None:
+        return AgentResult(status="unsupported", reason="Unexpected scenario assumption.")
 
     fields = {"intent": intent, "target": target, "year": year}
     missing = tuple(name for name, value in fields.items() if value is None)
@@ -149,13 +159,14 @@ def run_agent(
     comparison: forecasting_tool.ForecastComparison | None = None
     components = ()
     review = None
+    scenario = None
     data = None
 
     def finish(status: Outcome, reason: str | None = None) -> AgentResult:
         return AgentResult(
             status=status, trace=tuple(trace), reason=reason,
             actual=actual, forecast=forecast, year_over_year=change, comparison=comparison,
-            components=components, review=review,
+            components=components, review=review, scenario=scenario,
         )
 
     while len(trace) < _MAX_CALLS:
@@ -181,6 +192,13 @@ def run_agent(
                     if not isinstance(result, AnnualResult) or result.request != request:
                         raise ValueError("Mismatched observation.")
                     actual = result
+
+            elif action == "apply_scenario":
+                if actual is None or basis_points is None:
+                    raise ValueError("Missing scenario inputs.")
+                scenario = decision_support.Scenario(actual, basis_points)
+                trace.append(ToolStep(action, target, year, "scenario"))
+                return finish("scenario")
 
             elif action == "get_components":
                 if not change or change.status != "observed":
@@ -243,6 +261,9 @@ def run_agent(
         if result.status in ("error", "unavailable", "abstained"):
             return finish(result.status, result.reason)
 
+        if intent == "what_if":
+            action = "apply_scenario"
+            continue
         if intent in ("explain_change", "review_change"):
             if change.yoy_pct != 0:
                 action = "get_components"

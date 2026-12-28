@@ -883,6 +883,247 @@ class TestWebChat(unittest.TestCase):
         self.assertNotIn("nurses", text)
         self.loader.assert_called_once()
 
+    def test_scenario_after_definition_explanation_and_review_uses_one_fresh_read(self):
+        ref = self.workforce_card()
+        for question in ("وش يعني الفعلي؟", "وش سبب التغير؟", "وش تنصح أراجع؟"):
+            ref = self.ask(question, reference=ref)["reference"]
+        self.loader.reset_mock()
+        answer = self.ask("طيب لو زاد عدد العاملين بنسبة ٥٪ كم يصير؟", reference=ref)
+        self.assertEqual(answer["status"], "scenario")
+        self.assertEqual(answer["scenario"], {
+            "target": WF, "year": 2024, "actual": 41199, "value": 43259,
+            "difference": 2060, "basis_points": 500, "percent": "5%",
+        })
+        for text in ("افتراضي", "وزارة الصحة", "2024", "41,199", "43,259", "2,060", "5%", "workforce_detail.csv"):
+            self.assertIn(text, answer["text"])
+        self.assertIsNone(answer["report"])
+        self.assertIsNone(answer["model"])
+        self.assertFalse(answer["generated"])
+        self.assertTrue(answer["reference"])
+        self.assertNotEqual(ref, answer["reference"])
+        self.loader.assert_called_once()
+        self.model.assert_called_once()
+
+    def test_scenarios_always_start_from_the_actual_and_keep_the_displayed_year(self):
+        ref = self.workforce_card(2023)
+        cases = (
+            ("ماذا لو زاد العدد 5%؟", 500, 47338),
+            ("What if it decreased by 5%?", -500, 42830),
+            ("لو نقص ٢٫٥٪؟", -250, 43957),
+            ("What if staffing rose by ۱.۲۵ percent?", 125, 45648),
+            ("لو ارتفع العدد ٥ بالمية؟", 500, 47338),
+            ("لو زاد بنسبة ٥٪\u061c؟", 500, 47338),
+            ("ماذا لو انخفض بمقدار ٥ بالمئة؟", -500, 42830),
+            ("What happens if it increases by 5%?", 500, 47338),
+        )
+        for question, points, count in cases:
+            with self.subTest(question=question):
+                answer = self.ask(question, reference=ref)
+                case = answer["scenario"]
+                self.assertEqual((case["year"], case["actual"], case["value"]), (2023, 45084, count))
+                self.assertEqual((case["basis_points"], case["difference"]), (points, count - 45084))
+                self.assertNotEqual(answer["reference"], ref)
+                ref = answer["reference"]
+        self.assertEqual(self.loader.call_count, 1 + len(cases))
+        self.model.assert_called_once()
+
+    def test_scenario_for_inpatients_does_not_replace_the_actual_in_later_analysis(self):
+        self.reply("actual", IP, 2024)
+        ref = self.ask(INPATIENTS)["reference"]
+        answer = self.ask("What if the inpatient count fell by 10%?", reference=ref)
+        case = answer["scenario"]
+        self.assertEqual((case["target"], case["value"], case["difference"]), (IP, 3267301, -363033))
+        for item in ("What-if", "3,630,334", "3,267,301", "363,033 fewer", "inpatients_total.csv"):
+            self.assertIn(item, answer["text"])
+        why = self.ask("What caused the change?", reference=answer["reference"])
+        self.assertEqual(why["status"], "explained_change")
+        self.assertIn("201,490", why["text"])
+        self.assertNotIn("3,267,301", why["text"])
+        self.model.assert_called_once()
+
+    def test_full_scenario_requires_scope_and_observed_year_without_prior_context(self):
+        cases = (
+            ("لو زاد عدد العاملين بمراكز الرعاية الأولية التابعة لوزارة الصحة عام ٢٠٢٤ بنسبة 5%؟", WF, 43259),
+            ("What if the number of inpatients in Saudi hospitals in 2024 fell by 10%?", IP, 3267301),
+            ("What if the 2024 staff count at MOH primary care centers grew by 5%?", WF, 43259),
+        )
+        for text, target, value in cases:
+            answer = self.ask(text)
+            self.assertEqual((answer["scenario"]["target"], answer["scenario"]["value"]), (target, value))
+        self.assertEqual(self.loader.call_count, len(cases))
+        self.model.assert_not_called()
+
+    def test_scenario_has_no_default_year_no_forecast_and_no_inferred_baseline(self):
+        for question in ("لو زاد العدد 5%؟", "What if it increased by 5%?",
+                         "لو زاد عدد العاملين عام 2024 بنسبة 5%؟",
+                         "What if inpatients in Saudi hospitals dropped by 20%?"):
+            answer = self.ask(question)
+            self.assertEqual(answer["status"], "needs_clarification")
+            self.assertIsNone(answer["reference"])
+            self.assertNotIn("scenario", answer)
+        self.loader.assert_not_called()
+        missing = self.ask("What if inpatients in Saudi hospitals in 2025 fell by 10%?")
+        self.assertEqual(missing["status"], "unavailable")
+        self.assertIsNone(missing["report"])
+        self.assertNotIn("scenario", missing)
+        self.loader.assert_called_once()
+        self.model.assert_not_called()
+
+    def test_scenario_rejects_malformed_ambiguous_and_impossible_changes(self):
+        for question in (
+            "What if it rose?", "What if it rose 3?", "What if it rose by -5%?",
+            "What if it increased by 5% and fell by 6%?", "What if it increased by 5.001%?",
+            "What if it increased by 10,000%?", "What if it dropped by 100.01%?",
+            "What if it increased by 5% in 2025?", "What if it increased by 5 percentage points?",
+            "لو نقص ١٠١٪؟", "لو زاد العدد ٢،٥٪؟", "لو زاد العدد 5٪ أو 10٪؟", "لو ما زاد العدد 5%؟",
+            "لو نقص 1e2%؟", "لو زاد العدد ٣٠ شخص؟", "لو انخفض العدد −٥٪؟",
+        ):
+            with self.subTest(question=question):
+                ref = self.workforce_card()
+                self.loader.reset_mock()
+                self.model.reset_mock()
+                answer = self.ask(question, reference=ref)
+                self.assertEqual(answer["status"], "needs_clarification")
+                self.assertNotIn("scenario", answer)
+                self.assertIsNone(answer["report"])
+                self.loader.assert_not_called()
+                self.model.assert_not_called()
+
+    def test_scenario_does_not_inherit_another_population(self):
+        for text in ("لو زاد عدد المنومين 5%؟", "لو زاد عدد العاملين في الرياض 5%؟",
+                     "لو زاد عدد العاملين في المراكز الخاصة 5%؟", "What if nurses increased by 5%?",
+                     "What if staffing and inpatients rose by 5%?", "What if the admission rate rose 5%?"):
+            ref = self.workforce_card()
+            self.loader.reset_mock()
+            self.model.reset_mock()
+            answer = self.ask(text, reference=ref)
+            self.assertEqual(answer["status"], "needs_clarification")
+            self.assertIsNone(answer["reference"])
+            self.assertNotIn("41,199", answer["text"])
+            self.loader.assert_not_called()
+            self.model.assert_not_called()
+
+    def test_scenario_does_not_confirm_pending_scope(self):
+        self.reply("actual", WF, 2024)
+        first = self.ask(STAFF)
+        next_turn = self.ask("لو زاد العدد 5%؟", first["context"])
+        self.assertTrue(next_turn["follow_up"]["confirm"])
+        self.assertNotEqual(first["context"], next_turn["context"])
+        self.assertIsNone(next_turn["reference"])
+        self.loader.assert_not_called()
+        confirmed = self.ask("نعم", next_turn["context"])
+        self.assertEqual(confirmed["status"], "observed")
+        self.assertNotIn("scenario", confirmed)
+        self.model.assert_called_once()
+
+    def test_scenario_rejects_forecasts_and_comparisons_as_baselines(self):
+        for intent, year, question in (
+            ("forecast", 2025, "Forecast inpatients in Saudi hospitals in 2025."),
+            ("compare_next_year", 2024, "Compare inpatients in Saudi hospitals in 2024 with the forecast for 2025."),
+        ):
+            self.reply(intent, IP, year)
+            first = self.ask(question)
+            self.assertIn(first["status"], ("forecasted", "compared"))
+            self.loader.reset_mock()
+            self.model.reset_mock()
+            answer = self.ask("What if it rose by 5%?", reference=first["reference"])
+            self.assertEqual(answer["status"], "needs_clarification")
+            self.assertNotIn("scenario", answer)
+            self.loader.assert_not_called()
+            self.model.assert_not_called()
+
+    def test_scenario_does_not_capture_polite_requests_or_questions_about_recorded_changes(self):
+        self.reply("actual", WF, 2024)
+        answer = self.ask("لو سمحت كم عدد العاملين بمراكز الرعاية الأولية التابعة لوزارة الصحة عام 2024؟")
+        self.assertEqual(answer["status"], "observed")
+        self.reply("year_over_year", WF, 2024)
+        answer = self.ask("أبي أعرف إذا انخفض عدد العاملين بمراكز الرعاية الأولية التابعة لوزارة الصحة عام 2024")
+        self.assertEqual(answer["status"], "observed")
+        self.assertTrue(answer["report"]["comparison"])
+        self.assertEqual(self.model.call_count, 2)
+
+    def test_scenario_invalidated_observation_cannot_produce_a_hypothetical_count(self):
+        ref = self.workforce_card()
+        data = self.loader.return_value["phc_workforce"]
+        self.loader.return_value["phc_workforce"] = data.loc[data.year.ne(2024)].copy()
+        result = self.ask("لو زاد بنسبة 5%؟", reference=ref)
+        self.assertEqual(result["status"], "unavailable")
+        self.assertIsNone(result["reference"])
+        self.assertNotIn("scenario", result)
+        self.assertNotIn("41,199", result["text"])
+        self.assertNotIn("43,259", result["text"])
+
+    def test_scenario_handles_rotate_and_reset(self):
+        original = self.workforce_card()
+        text = "لو زاد العدد 5%؟"
+        ref = self.ask(text, reference=original)["reference"]
+        self.assertTrue(ref)
+        self.assertEqual(request("/api/reset", {"context": ref})[0], 200)
+        self.loader.reset_mock()
+        for token in (original, ref):
+            answer = self.ask(text, reference=token)
+            self.assertEqual(answer["status"], "needs_clarification")
+            self.assertIsNone(answer["reference"])
+        self.loader.assert_not_called()
+
+    def test_scenario_rechecks_new_data_without_guessing_the_latest_year(self):
+        for table in self.loader.return_value.values():
+            table["year"] += 6
+        ref = self.workforce_card(2030)
+        df = self.loader.return_value["phc_workforce"]
+        df.loc[df.year.eq(2030) & df.category_name.eq("Dentists"), "workforce_count"] += 2500
+        original = df.copy()
+        self.loader.reset_mock()
+        answer = self.ask("ماذا لو انخفض العدد 5%؟", reference=ref)
+        case = answer["scenario"]
+        self.assertEqual((case["year"], case["actual"], case["value"]), (2030, 46199, 43889))
+        self.loader.assert_called_once()
+        pd.testing.assert_frame_equal(df, original)
+
+    def test_scenario_rounds_the_result_once_and_handles_zero_and_large_increases(self):
+        from src.agent import decision_loop
+
+        table = evidence.TurnTables()["phc_workforce_annual"]
+        for actual, bp, count in ((5, 1000, 6), (5, -1000, 5), (5, -10000, 0), (5, 0, 5),
+                                  (0, 200, 0), (100, 12500, 225), (5000, 1, 5001)):
+            table.loc[table.year.eq(2024), WF] = actual
+            result = decision_loop.run_agent(intent="what_if", target=WF, year=2024, basis_points=bp,
+                                             primary_kpis={"phc_workforce_annual": table})
+            self.assertEqual(result.status, "scenario")
+            self.assertEqual([s.tool for s in result.trace], ["get_actual", "apply_scenario"])
+            self.assertEqual(result.scenario.value, count)
+            self.assertEqual(result.scenario.difference + actual, count)
+            self.assertIsNone(result.forecast)
+        self.model.assert_not_called()
+
+    def test_scenario_blocks_injected_counts_and_model_operations(self):
+        from src.agent import decision_loop
+
+        for field in ("actual", "scenario", "basis_points"):
+            status, _ = request("/api/chat", {"question": "What if it increased by 5%?", field: 1234})
+            self.assertEqual(status, 422)
+        self.reply("what_if", IP, 2024)
+        self.assertEqual(self.ask(INPATIENTS, status=503)["error"], "agent")
+        with patch.object(decision_loop, "_load_data") as db:
+            for invalid in (None, False, 10.5, -10001, 1000000, "50"):
+                result = decision_loop.run_agent(intent="what_if", target=IP, year=2024, basis_points=invalid)
+                self.assertEqual(result.status, "needs_clarification")
+            self.assertEqual(decision_loop.run_agent(intent="actual", target=WF, year=2024,
+                                                     basis_points=100).status, "unsupported")
+            db.assert_not_called()
+        self.loader.assert_not_called()
+
+    def test_scenario_no_sample_or_stale_values_on_database_error(self):
+        ref = self.workforce_card()
+        self.loader.side_effect = OSError("private db details")
+        ans = self.ask("What if it increased by 5%?", reference=ref, status=503)
+        self.assertEqual(ans["error"], "data_source")
+        self.assertIsNone(ans["report"])
+        self.assertIsNone(ans["reference"])
+        self.assertNotIn("scenario", ans)
+        self.assertNotIn("41,199", ans["text"])
+        self.assertNotIn("private", str(ans))
+
     def test_change_uses_analytics_and_one_load(self):
         self.reply("year_over_year", IP, 2024)
         r = self.ask("How did inpatients in Saudi hospitals change from 2023 to 2024?")["report"]

@@ -148,6 +148,16 @@ main{display:flex;flex-direction:column;flex:1;min-width:0}
 .suggestions button:hover,.quick:hover,.option:hover,.choice:hover{border-color:var(--curve);background:var(--mint);color:var(--brand)}
 .suggestions button svg{color:var(--brand);height:16px;width:16px}
 .quickrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.scenario{max-width:620px;border:1px solid var(--line);background:var(--white);border-radius:16px;padding:16px 20px;margin-top:14px;box-shadow:var(--float)}
+.scenario figcaption,.scenario-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.scenario figcaption span{background:var(--mint);color:var(--brand);font-size:.85rem;border-radius:8px;padding:3px 10px}
+.scenario dl,.scenario dd{margin:0}
+.scenario-row{margin-top:12px}
+.scenario-row dt{font-size:.91rem;color:var(--soft)}
+.scenario bdi{font-family:"Segoe UI",Arial,sans-serif;font-weight:650}
+.scenario-row dd:last-child{flex:0 0 100%;background:var(--wash);border-radius:4px;color:var(--dim)}
+.scenario-row:last-child dd:last-child{color:var(--curve)}
+[dir=rtl] .scenario svg{transform:scaleX(-1)}
 #composer{display:flex;align-items:center;gap:14px;position:relative;background:var(--white);border:1px solid #bbd1d0;border-radius:19px;box-shadow:var(--soft-shadow);padding:10px 12px;min-height:67px}
 :root[data-appearance=dark] #composer{border-color:var(--line)}
 #composer:focus-within{border-color:var(--curve);box-shadow:0 0 0 3px color-mix(in srgb,var(--curve) 11%, transparent)}
