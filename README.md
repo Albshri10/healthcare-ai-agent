@@ -1,80 +1,82 @@
 # Agentic AI Healthcare Analytics and Decision Support System
 
-An extensible healthcare analytics and decision-support project that combines
-data engineering, exploratory data analysis, forecasting, dashboards, and an
-AI agent capable of selecting trusted analytical tools.
+Ask a question in Arabic or English about hospital inpatients or primary care staffing in Saudi Arabia. The assistant returns a chart, a table and the source behind the numbers. Follow up to see which groups changed most, what to review or how a different assumption would affect the result.
 
-## Project goals
+**What if the primary care workforce increased by 5%?** In 2024, the data show 41,199 staff at Ministry of Health primary health care centers. A 5% increase would bring that count to **43,259** after rounding, an additional **2,060** people. Each scenario starts from the original observation.
 
-- Ingest healthcare data from CSV and Excel files.
-- Validate and standardize incoming datasets.
-- Store clean data in a relational database.
-- Analyze healthcare workforce, inpatient demand, hospital activity, and capacity.
-- Build transparent forecasts and evaluate their accuracy.
-- Publish interactive Power BI and Streamlit dashboards.
-- Build an AI agent that selects analytical tools based on the user's goal.
-- Keep every result traceable to its data source and calculation.
+![Arabic chat comparing 41,199 recorded staff in 2024 with 43,259 under a hypothetical 5% increase](docs/images/workforce-what-if.webp)
 
-## Scalability principles
+## What changed in 2024?
 
-1. New years are added as rows, not hard-coded as new program logic.
-2. Column order does not matter; validated column names and meanings do.
-3. Different source formats are converted into one standard internal schema.
-4. Raw data is never modified.
-5. Cleaning, analysis, forecasting, and presentation remain separate layers.
-6. Models are retrained and evaluated when approved new data is added.
-7. The AI agent can use only registered, tested analytical tools.
+The annual series in this example cover 2020–2024. Each row compares the same population across two years.
 
-## Planned outputs
+| Measure | 2023 | 2024 | Change in count | Annual change |
+|:--|--:|--:|--:|--:|
+| Staff at Ministry of Health primary health care centers | 45,084 | 41,199 | −3,885 | −8.62% |
+| Inpatients across all health sectors in Saudi hospitals | 3,831,824 | 3,630,334 | −201,490 | −5.26% |
 
-- Jupyter notebooks for learning and exploration
-- Reusable Python modules
-- SQL database and analysis queries
-- Power BI dashboard
-- Streamlit web application
-- Forecasting models and evaluation report
-- AI agent with tools, memory, and guardrails
-- Documentation suitable for GitHub and LinkedIn
+**Staffing.** The nursing workforce fell by 3,371 and the allied health workforce by 931. Other occupations together rose by 417. The largest drop was in nursing, so the assistant suggests checking which centers reported in both years and reviewing hiring, departures and transfers.
 
-## Project structure
+**Hospital activity.** Private hospitals recorded 701,766 fewer inpatients. An increase of 500,276 across the other sectors partly offset that drop. Referral records and hospital reporting coverage would help investigate the change.
 
-```text
-healthcare-ai-agent/
-├── data/
-│   ├── raw/               # Original source files (never edited)
-│   ├── interim/           # Standardized intermediate data
-│   └── processed/         # Analysis-ready data
-├── docs/                  # Project decisions and data documentation
-├── notebooks/             # Step-by-step learning and exploration
-├── sql/                   # Database schema and analytical queries
-├── src/
-│   ├── ingestion/         # File reading and source adapters
-│   ├── validation/        # Schema and data-quality checks
-│   ├── transformation/    # Cleaning and standardization
-│   ├── analytics/         # KPIs and statistical analysis
-│   ├── forecasting/       # Models and evaluation
-│   ├── agent/             # Agent tools, planning, memory, guardrails
-│   └── reporting/         # Reports and exports
-├── dashboard/             # Power BI documentation/assets
-├── app/                   # Streamlit interface
-├── tests/                 # Automated tests
-├── .gitignore
-├── requirements.txt
-└── README.md
+These figures show where the totals changed. Establishing a cause or a staffing shortage requires additional evidence. The two rows cover different settings, so dividing hospital inpatients by primary care staff would give a misleading measure of workload.
+
+The calculations use `workforce_detail.csv`, `inpatients_total.csv` and `inpatients_by_sector.csv`.
+
+## Try a conversation
+
+Start with the first question in either language. The follow-ups use the same measure and year.
+
+| العربية | English |
+|---:|:---|
+| كم بلغ عدد العاملين في مراكز الرعاية الأولية التابعة لوزارة الصحة عام 2024؟ | What was the staff count at Ministry of Health primary care centers in 2024? |
+| وش سبب التغيّر؟ | What caused the change? |
+| وش تنصح أراجع؟ | What should I review? |
+| ماذا لو زاد العدد ٥٪؟ | What if it increased by 5%? |
+
+## How the system works
+
+- **Data preparation.** Python and pandas process nine CSV and Excel sources into 16 CSV files for analysis. Validation checks the schema, duplicate records and missing values. The pipeline preserves the raw files, separates counts from rates and stores years as rows.
+- **SQL and analysis.** PostgreSQL stores the validated data. Python calculates the indicators, checks that groups add up to each total and supplies the same annual series to the chat and Power BI. The [Jupyter notebooks](notebooks/) also explore hospital activity, health graduates and the private workforce.
+- **Language and calculations.** A local Qwen model interprets questions and writes conversational replies. The [agent](src/agent/) checks the requested population and year, asks for clarification when needed and selects a Python tool. Application code calculates and formats numerical answers from the validated data.
+- **Visualization.** The [FastAPI application](app/) serves a bilingual interface with interactive charts, tables and scenario comparisons. A separate local Power BI report has two pages, **Hospital Inpatients** and **PHC Workforce**. The report file stays outside version control.
+
+### Observations, forecasts and scenarios
+
+An **observation** comes from a recorded year. If a year is missing, the assistant reports it as unavailable. A **scenario** applies a percentage chosen by the user to a recorded count and leaves the historical series unchanged.
+
+A **forecast** estimates one year beyond the latest observation. The [forecasting code](src/forecasting/) compares the last observed value, historical mean, simple exponential smoothing and linear regression. Each backtest trains on earlier years and predicts the next year. The 2020–2024 series provides only three test years, so the estimates are exploratory. Future accuracy remains unverified.
+
+## Run locally
+
+Use Windows PowerShell from the repository root. The development environment used Python 3.14.
+
+### Check the chat without external services
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -p "test_web_chat.py"
 ```
 
-## Current status
+The chat tests substitute test inputs for both the database and the model.
 
-- [x] Project scope defined
-- [x] Extensible architecture selected
-- [ ] Development environment verified
-- [ ] Eight source datasets audited
-- [ ] Data contracts created
-- [ ] Database designed
-- [ ] Data pipeline implemented
-- [ ] Analysis and KPIs completed
-- [ ] Forecasting completed
-- [ ] Dashboards completed
-- [ ] AI agent completed
-- [ ] Testing and documentation completed
+### Start the live application
 
+Use a configured PostgreSQL database populated with the project data. Start LM Studio on `127.0.0.1:1234` with `qwen/qwen3.5-9b`. Then run the following command.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Open [the local chat](http://127.0.0.1:8000/). This single-user application runs locally and has no account system. Use aggregate questions only. Keep personal health information out of the chat.
+
+## Verification
+
+At commit `fd3bb78`, **227 tests passed** with analytics integration enabled, including **76 web chat tests**. Four live checks in Arabic and English also confirmed that each scenario used the correct SQL baseline and produced the expected result. To repeat the scenario checks with PostgreSQL and LM Studio running, use a second PowerShell window in the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -I -B .\scripts\check_chat_coverage.py --what-if
+```
+
+See the [web chat guide](docs/web-chat.md) for setup details, sample conversations and live checks. The [project documentation](docs/) covers the analytics and forecasting methods.
