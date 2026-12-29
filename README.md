@@ -2,6 +2,8 @@
 
 Ask a question in Arabic or English about hospital inpatients or primary care staffing in Saudi Arabia. The assistant returns a chart, a table and the source behind the numbers. Follow up to see which groups changed most, what to review or how a different assumption would affect the result.
 
+[Power BI dashboard](#power-bi-dashboard) · [Download the report (PDF, 2 pages)](dashboard/healthcare-analytics-2024.pdf?raw=true) · [Sample questions](#try-a-conversation) · [Run locally](#run-locally)
+
 **What if the primary care workforce increased by 5%?** In 2024, the data show 41,199 staff at Ministry of Health primary health care centers. A 5% increase would bring that count to **43,259** after rounding, an additional **2,060** people. Each scenario starts from the original observation.
 
 ![Arabic chat comparing 41,199 recorded staff in 2024 with 43,259 under a hypothetical 5% increase](docs/images/workforce-what-if.webp)
@@ -15,13 +17,29 @@ The annual series in this example cover 2020–2024. Each row compares the same 
 | Staff at Ministry of Health primary health care centers | 45,084 | 41,199 | −3,885 | −8.62% |
 | Inpatients across all health sectors in Saudi hospitals | 3,831,824 | 3,630,334 | −201,490 | −5.26% |
 
-**Staffing.** The nursing workforce fell by 3,371 and the allied health workforce by 931. Other occupations together rose by 417. The largest drop was in nursing, so the assistant suggests checking which centers reported in both years and reviewing hiring, departures and transfers.
+The two measures cover different settings. Dividing national hospital inpatients by staff at Ministry of Health primary care centers would give a misleading estimate of workload.
 
-**Hospital activity.** Private hospitals recorded 701,766 fewer inpatients. An increase of 500,276 across the other sectors partly offset that drop. Referral records and hospital reporting coverage would help investigate the change.
+## Power BI dashboard
 
-These figures show where the totals changed. Establishing a cause or a staffing shortage requires additional evidence. The two rows cover different settings, so dividing hospital inpatients by primary care staff would give a misleading measure of workload.
+[View the two-page report](dashboard/healthcare-analytics-2024.pdf) or explore the snapshots below. Both pages compare 2024 with 2023 and show annual trends from 2020 to 2024.
 
-The calculations use `workforce_detail.csv`, `inpatients_total.csv` and `inpatients_by_sector.csv`.
+### Hospital inpatients by sector
+
+Private hospitals recorded **701,766 fewer inpatients** in 2024 than in 2023. Inpatient counts rose by 458,486 at Ministry of Health hospitals and by 41,790 at other government hospitals. The combined increase of 500,276 brought the net national decline to **201,490**.
+
+![Hospital inpatients across Saudi Arabia from 2020 to 2024, with the annual change and a breakdown by health sector](dashboard/hospital-inpatients.png)
+
+Referral records and lists of reporting hospitals for both years would help explain the shift. The sector totals alone cannot establish its cause.
+
+### Primary care workforce by profession and nationality
+
+Nurses were the largest group, with **16,136 of 41,199 staff** (39.17%). Across the six professional categories, 34,636 staff were Saudi nationals. Their share fell from 84.97% in 2023 to **84.07% in 2024**.
+
+![Ministry of Health primary care workforce by profession and nationality, with staffing and Saudization trends from 2020 to 2024](dashboard/phc-workforce.png)
+
+The year-over-year analysis shows 3,371 fewer nurses and 931 fewer allied health staff. Other occupations gained 417 staff in total. To investigate the decline, check which centers reported in both years and review hiring, departures and transfers. Assessing a staffing shortage also requires local workload data.
+
+**Data sources** · `inpatients_total.csv` · `inpatients_by_sector.csv` · `workforce_detail.csv`
 
 ## Try a conversation
 
@@ -39,7 +57,7 @@ Start with the first question in either language. The follow-ups use the same me
 - **Data preparation.** Python and pandas process nine CSV and Excel sources into 16 CSV files for analysis. Validation checks the schema, duplicate records and missing values. The pipeline preserves the raw files, separates counts from rates and stores years as rows.
 - **SQL and analysis.** PostgreSQL stores the validated data. Python calculates the indicators, checks that groups add up to each total and supplies the same annual series to the chat and Power BI. The [Jupyter notebooks](notebooks/) also explore hospital activity, health graduates and the private workforce.
 - **Language and calculations.** A local Qwen model interprets questions and writes conversational replies. The [agent](src/agent/) checks the requested population and year, asks for clarification when needed and selects a Python tool. Application code calculates and formats numerical answers from the validated data.
-- **Visualization.** The [FastAPI application](app/) serves a bilingual interface with interactive charts, tables and scenario comparisons. A separate local Power BI report has two pages, **Hospital Inpatients** and **PHC Workforce**. The report file stays outside version control.
+- **Visualization.** The [FastAPI application](app/) serves a bilingual interface with interactive charts, tables and scenario comparisons. The Power BI report runs locally. The repository includes a static PDF and two page images. The editable `.pbix` file stays outside version control.
 
 ### Observations, forecasts and scenarios
 
