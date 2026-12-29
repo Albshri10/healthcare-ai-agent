@@ -81,7 +81,9 @@ The chat tests substitute test inputs for both the database and the model.
 
 ### Start the live application
 
-Use a configured PostgreSQL database populated with the project data. Start LM Studio on `127.0.0.1:1234` with `qwen/qwen3.5-9b`. Then run the following command.
+For a first run, [set up PostgreSQL and load the supplied data](docs/database-setup.md). If the project database is already populated, start its service and keep your existing connection settings.
+
+Start LM Studio on `127.0.0.1:1234` with `qwen/qwen3.5-9b`. Then run the following command.
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1

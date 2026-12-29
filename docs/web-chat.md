@@ -18,8 +18,9 @@ the SQL loader with test inputs. They need neither service.
 
 ## Start a live conversation
 
-1. Start the project's PostgreSQL service in Ubuntu and use the existing project
-   database configuration. The original local setup uses port 8766 from Windows.
+1. Start PostgreSQL. On a new installation, [create and populate the project
+   database](database-setup.md). If the database is ready, keep the existing
+   settings. The original Ubuntu setup uses port 8766 from Windows.
 2. In LM Studio, start the local server on port 1234 with `qwen/qwen3.5-9b`.
 3. Run the following command and open [the chat](http://127.0.0.1:8000/) in a
    browser. Use the served page so the interface and API share the same origin.
