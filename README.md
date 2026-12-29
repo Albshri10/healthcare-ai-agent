@@ -2,7 +2,7 @@
 
 Ask a question in Arabic or English about hospital inpatients or primary care staffing in Saudi Arabia. The assistant returns a chart, a table and the source behind the numbers. Follow up to see which groups changed most, what to review or how a different assumption would affect the result.
 
-[Power BI dashboard](#power-bi-dashboard) · [Download the report (PDF, 2 pages)](dashboard/healthcare-analytics-2024.pdf?raw=true) · [Sample questions](#try-a-conversation) · [Run locally](#run-locally)
+[Power BI dashboard](#power-bi-dashboard) · [View the report (PDF, 2 pages)](dashboard/healthcare-analytics-2024.pdf) · [Sample questions](#try-a-conversation) · [Run locally](#run-locally)
 
 **What if the primary care workforce increased by 5%?** In 2024, the data show 41,199 staff at Ministry of Health primary health care centers. A 5% increase would bring that count to **43,259** after rounding, an additional **2,060** people. Each scenario starts from the original observation.
 
@@ -21,7 +21,7 @@ The two measures cover different settings. Dividing national hospital inpatients
 
 ## Power BI dashboard
 
-[View the two-page report](dashboard/healthcare-analytics-2024.pdf) or explore the snapshots below. Both pages compare 2024 with 2023 and show annual trends from 2020 to 2024.
+The [two-page report](dashboard/healthcare-analytics-2024.pdf) compares 2024 with 2023 and shows annual trends from 2020 to 2024. To save the PDF, open the report and select **Download raw file** above the preview.
 
 ### Hospital inpatients by sector
 
